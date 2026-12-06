@@ -372,6 +372,7 @@ ASALocalRun/
 # MSBuild Binary and Structured Log
 *.binlog
 MSBuild_Logs/
+.vite/
 
 # AWS SAM Build and Temporary Artifacts folder
 .aws-sam
@@ -424,3 +425,23 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+/dist
+build/
+.cache/
+/tmp
+/out-tsc
+/bazel-out
+
+/node_modules
+yarn-error.log
+*.log
+npm-debug.log*
+.env
+.env.local
+.env.*.local
+
+/.angular/cache
+.DS_Store
+Thumbs.db
+desktop.ini
