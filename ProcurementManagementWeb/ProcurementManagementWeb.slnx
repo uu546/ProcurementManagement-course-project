@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="ProcurementManagementWeb.Api/ProcurementManagementWeb.Api.csproj" />
+  <Project Path="ProcurementManagementWeb.Application/ProcurementManagementWeb.Application.csproj" />
+  <Project Path="ProcurementManagementWeb.Domain/ProcurementManagementWeb.Domain.csproj" />
+  <Project Path="ProcurementManagementWeb.Infrastructure/ProcurementManagementWeb.Infrastructure.csproj" />
+  <Project Path="ProcurementManagementWeb.IntegrationTests/ProcurementManagementWeb.IntegrationTests.csproj" />
+  <Project Path="ProcurementManagementWeb.UnitTests/ProcurementManagementWeb.UnitTests.csproj" />
+</Solution>
