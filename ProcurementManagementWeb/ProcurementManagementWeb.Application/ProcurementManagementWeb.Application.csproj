@@ -16,4 +16,9 @@
 		<ProjectReference Include="..\ProcurementManagementWeb.Domain\ProcurementManagementWeb.Domain.csproj" />
 	</ItemGroup>
 
+	<ItemGroup>
+	  <Folder Include="Interfaces\Services\" />
+	  <Folder Include="Services\" />
+	</ItemGroup>
+
 </Project>
