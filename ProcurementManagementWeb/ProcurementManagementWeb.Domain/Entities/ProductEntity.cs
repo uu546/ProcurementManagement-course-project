@@ -1,7 +1,7 @@
 ﻿namespace ProcurementManagementWeb.Domain.Entities;
 
 /// <summary>
-/// Класс товара сопоставляется с таблицей public.Products.
+/// Класс товара сопоставляется с таблицей catalog.Products.
 /// </summary>
 public class ProductEntity
 {

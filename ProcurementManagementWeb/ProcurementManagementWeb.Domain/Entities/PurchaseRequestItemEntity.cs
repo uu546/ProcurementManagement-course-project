@@ -1,7 +1,7 @@
 ﻿namespace ProcurementManagementWeb.Domain.Entities;
 
 /// <summary>
-/// Класс позиции заявки на закупку сопоставляется с таблицей public.PurchaseRequestItems.
+/// Класс позиции заявки на закупку сопоставляется с таблицей procurement.PurchaseRequestItems.
 /// </summary>
 public class PurchaseRequestItemEntity
 {
@@ -34,4 +34,9 @@ public class PurchaseRequestItemEntity
     /// Навигационное свойство на товар.
     /// </summary>
     public ProductEntity? ProductEntity { get; set; }
+
+    /// <summary>
+    /// Навигационное свойство на заявку.
+    /// </summary>
+    public PurchaseRequestEntity? PurchaseRequestEntity { get; set; }
 }

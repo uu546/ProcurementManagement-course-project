@@ -1,7 +1,7 @@
 ﻿namespace ProcurementManagementWeb.Domain.Entities;
 
 /// <summary>
-/// Класс отдела сопоставляется с таблицей public.Departments.
+/// Класс отдела сопоставляется с таблицей catalog.Departments.
 /// </summary>
 public class DepartmentEntity
 {

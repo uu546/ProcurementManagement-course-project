@@ -3,7 +3,7 @@
 namespace ProcurementManagementWeb.Domain.Entities;
 
 /// <summary>
-/// Класс заявки на закупку сопоставляется с таблицей public.PurchaseRequests.
+/// Класс заявки на закупку сопоставляется с таблицей procurement.PurchaseRequests.
 /// </summary>
 public class PurchaseRequestEntity
 {
@@ -13,7 +13,7 @@ public class PurchaseRequestEntity
     public int Id { get; set; }
 
     /// <summary>
-    /// FK на отдел создателя заявки.
+    /// FK на отдел создателя заявки. Определяет маршрут согласования.
     /// </summary>
     public int CreatorDepartmentId { get; set; }
 
@@ -25,7 +25,7 @@ public class PurchaseRequestEntity
     /// <summary>
     /// Статус согласования заявки.
     /// </summary>
-    public PurchaseRequestStatusEnum StatusEnum { get; set; }
+    public PurchaseRequestStatusEnum Status { get; set; }
 
     /// <summary>
     /// Дата и время создания заявки.
@@ -51,9 +51,9 @@ public class PurchaseRequestEntity
     /// Навигационное свойство на отдел.
     /// </summary>
     public DepartmentEntity? DepartmentEntity { get; set; }
-
+    
     /// <summary>
     /// Список товаров входящие в заявку.
     /// </summary>
-    public List<PurchaseRequestItemEntity> ItemEntities { get; set; } = [];
+    public List<PurchaseRequestItemEntity> PurchaseRequestItemEntities { get; set; } = [];
 }
