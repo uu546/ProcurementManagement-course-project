@@ -23,6 +23,22 @@ public interface IDepartmentRepository
     Task<DepartmentEntity?> GetDepartmentByIdAsync(int departmentId, CancellationToken cancellationToken = default);
 
     /// <summary>
+    /// Метод получает отдел по коду.
+    /// </summary>
+    /// <param name="code">Код отдела.</param>
+    /// <param name="cancellationToken">Токен отмены.</param>
+    /// <returns>Данные отдела.</returns>
+    Task<DepartmentEntity?> GetDepartmentByCodeAsync(string code, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Метод проверяет существование отдела по коду отдела..
+    /// </summary>
+    /// <param name="code">Код отдела.</param>
+    /// <param name="cancellationToken">Токен отмены.</param>
+    /// <returns>Признак проверки.</returns>
+    Task<bool> CheckDepartmentExistsByCodeAsync(string code, CancellationToken cancellationToken = default);
+
+    /// <summary>
     /// Метод создает отдел.
     /// </summary>
     /// <param name="entity">Данные отдела.</param>

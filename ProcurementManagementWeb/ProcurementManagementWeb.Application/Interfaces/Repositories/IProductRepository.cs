@@ -32,6 +32,14 @@ public interface IProductRepository
         CancellationToken cancellationToken = default);
 
     /// <summary>
+    /// Метод проверяет существование товара по коду отдела.
+    /// </summary>
+    /// <param name="code">Код товара.</param>
+    /// <param name="cancellationToken">Токен отмены.</param>
+    /// <returns>Признак проверки.</returns>
+    Task<bool> CheckProductExistsByCodeAsync(string code, CancellationToken cancellationToken = default);
+
+    /// <summary>
     /// Метод создает товар.
     /// </summary>
     /// <param name="entity">Данные товара.</param>

@@ -9,17 +9,17 @@ namespace ProcurementManagementWeb.Application.Interfaces.Repositories;
 public interface IPurchaseRequestRepository
 {
     /// <summary>
-    /// Метод получает заявки отдела c связанными позициями.
+    /// Метод получает список заявок своего отдела.
     /// </summary>
     /// <param name="departmentId">Id отдела.</param>
     /// <param name="statusEnum">Статус заявки.</param>
     /// <param name="cancellationToken">Токен отмены.</param>
     /// <returns>Список заявок на закупку.</returns>
-    Task<IReadOnlyList<PurchaseRequestEntity>> GetPurchaseRequestsAsync(int departmentId,
+    Task<IReadOnlyList<PurchaseRequestEntity>> GetPurchaseRequestsByDepartmentAsync(int departmentId,
         PurchaseRequestStatusEnum? statusEnum = null, CancellationToken cancellationToken = default);
 
     /// <summary>
-    /// Метод получает заявку по Id с связанными позициями.
+    /// Метод получает заявку по Id.
     /// </summary>
     /// <param name="requestId">Id заявки.</param>
     /// <param name="cancellationToken">Токен отмены.</param>
