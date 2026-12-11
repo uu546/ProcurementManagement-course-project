@@ -103,6 +103,8 @@ using (IServiceScope scope = app.Services.CreateScope())
     await app.Services.SeedDepartmentAsync(db);
     await app.Services.SeedProductAsync(db);
     await app.Services.SeedManagerAsync(db, userManager);
+    await app.Services.SeedEmployeeAsync(db, userManager);
+    await app.Services.SeedPurchaseRequestAsync(db, userManager);
 }
 
 app.Run();
