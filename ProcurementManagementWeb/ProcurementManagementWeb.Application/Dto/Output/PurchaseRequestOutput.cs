@@ -28,7 +28,7 @@ public class PurchaseRequestOutput
     /// <summary>
     /// ФИО пользователя-создателя.
     /// </summary>
-    public required string CreatorFullname { get; set; }
+    public required string CreatorFullName { get; set; }
 
     /// <summary>
     /// Статус согласования
@@ -45,10 +45,11 @@ public class PurchaseRequestOutput
     /// </summary>
     public int? DecidedBy { get; set; }
 
+    //TODO: Адаптировать
     /// <summary>
     /// ФИО менеджера.
     /// </summary>
-    public string? DecideFullName { get; set; }
+    //public string? DecideFullName { get; set; }
 
     /// <summary>
     /// Дата и время решения (UTC).
