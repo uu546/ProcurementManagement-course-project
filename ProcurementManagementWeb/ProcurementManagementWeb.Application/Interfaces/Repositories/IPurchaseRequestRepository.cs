@@ -24,8 +24,16 @@ public interface IPurchaseRequestRepository
     /// <param name="requestId">Id заявки.</param>
     /// <param name="cancellationToken">Токен отмены.</param>
     /// <returns>Данные заявки.</returns>
-    Task<PurchaseRequestEntity?> GetPurchaseRequestByIdAsync(int requestId,
+    Task<PurchaseRequestEntity?> GetPurchaseRequestByIdAsync(int requestId, int departmentId,
         CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Метод получает Id отдела в котором была создана заявка.
+    /// </summary>
+     /// <param name="requestId">Id заявки.</param>
+    /// <param name="cancellationToken">Токен отмены.</param>
+    /// <returns>Id отдела.</returns>
+    Task<int> GetDepartmentIdByPurchaseRequestAsync(int requestId, CancellationToken cancellationToken = default);
 
     /// <summary>
     /// Метод создает заявку.

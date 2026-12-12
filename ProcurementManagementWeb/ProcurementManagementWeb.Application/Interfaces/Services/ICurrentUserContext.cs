@@ -16,6 +16,11 @@
         int DepartmentId { get; }
 
         /// <summary>
+        /// ФИО пользователя.
+        /// </summary>
+        public string UserFullName { get; }
+
+        /// <summary>
         /// Email пользователя.
         /// </summary>
         string Email { get; }
