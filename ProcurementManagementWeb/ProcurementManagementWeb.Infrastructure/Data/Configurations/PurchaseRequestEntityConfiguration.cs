@@ -30,6 +30,11 @@ public class PurchaseRequestEntityConfiguration : IEntityTypeConfiguration<Purch
             .HasComment("Id пользователя-создателя.")
             .IsRequired();
 
+        entity.Property(e => e.CreatorFullName)
+       .HasColumnName("creator_full_name")
+       .HasComment("ФИО создателя заявки.")
+       .IsRequired();
+
         entity.Property(e => e.Status)
             .HasColumnName("status")
             .HasMaxLength(20)
