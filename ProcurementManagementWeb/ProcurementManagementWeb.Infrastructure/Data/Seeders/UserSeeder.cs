@@ -45,7 +45,7 @@ public static class UserSeeder
                 DepartmentEntity? department = await db.Departments
                     .FirstOrDefaultAsync(d => d.Code == departmentCode, cancellationToken);
 
-                 if (department is null)
+                if (department is null)
                 {
                     continue;
                 }
@@ -74,6 +74,75 @@ public static class UserSeeder
         catch
         {
             await transaction.RollbackAsync(cancellationToken);
+
+                throw;
+        }
+    }
+
+    /// <summary>
+    /// Метод создаёт сотрудников в каждом отделе.
+    /// </summary>
+    /// <param name="services">Провайдер сервисов.</param>
+    /// <param name="db">Контекст БД.</param>
+    /// <param name="userManager">Менеджер пользователей.</param>
+    /// <param name="cancellationToken">Токен отмены.</param>
+    public static async Task SeedEmployeeAsync(this IServiceProvider services,
+        ApplicationDbContext db, UserManager<ApplicationUser> userManager,
+        CancellationToken cancellationToken = default)
+    {
+        using var transaction = await db.Database.BeginTransactionAsync(IsolationLevel.ReadCommitted);
+
+        try
+        {
+            (string Email, string FirstName, string LastName, string DepartmentCode)[] employees =
+            [
+                ("employee.it@demo.local", "Алексей", "Сотрудник ИТ", "IT"),
+            ("employee.sales@demo.local", "Виктор", "Сотрудник Продажин", "SALES"),
+            ("employee.hr@demo.local", "Виктория", "Сотрудник Кадрова", "HR"),
+            ("employee.finance@demo.local", "Никита", "Сотрудник Финансов", "FINANCE")
+            ];
+
+            foreach ((string email, string firstName, string lastName, string departmentCode) in employees)
+            {
+                if (await userManager.FindByEmailAsync(email) is not null)
+                {
+                    continue;
+                }
+
+                DepartmentEntity? department = await db.Departments
+                    .FirstOrDefaultAsync(d => d.Code == departmentCode, cancellationToken);
+
+                if (department is null)
+                {
+                    continue;
+                }
+
+                ApplicationUser user = new ApplicationUser
+                {
+                    UserName = email,
+                    Email = email,
+                    FirstName = firstName,
+                    LastName = lastName,
+                    DepartmentId = department.Id,
+                    EmailConfirmed = true
+                };
+
+                IdentityResult createResult = await userManager.CreateAsync(user, "demo");
+
+                if (createResult.Succeeded)
+                {
+                    await userManager.AddToRoleAsync(user, AppRoles.Employee);
+                }
+            }
+
+            await transaction.CommitAsync(cancellationToken);
+        }
+
+        catch
+        {
+            await transaction.RollbackAsync(cancellationToken);
+
+            throw;
         }
     }
 }
