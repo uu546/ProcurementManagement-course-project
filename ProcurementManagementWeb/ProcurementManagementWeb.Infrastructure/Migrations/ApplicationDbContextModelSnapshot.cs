@@ -16,7 +16,7 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261207121907_Initial";
+    public override string LastMigrationId => "20261210174212_ChangleColumnUserFullNameSetNotNull";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -268,6 +268,12 @@ partial class ApplicationDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("integer")
                     .HasColumnName("creator_department_id")
                     .HasComment("Id отдела создателя заявки. Определяет маршрут согласования.");
+
+                b.Property<string>("CreatorFullName")
+                    .IsRequired()
+                    .HasColumnType("text")
+                    .HasColumnName("creator_full_name")
+                    .HasComment("ФИО создателя заявки.");
 
                 b.Property<DateTime?>("DecidedAt")
                     .HasColumnType("timestamp with time zone")
