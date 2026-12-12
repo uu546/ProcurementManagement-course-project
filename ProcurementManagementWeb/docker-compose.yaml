@@ -1,0 +1,38 @@
+services:
+  pmw-db:
+    image: postgres:17-alpine
+    container_name: pmw-db
+    environment:
+      POSTGRES_DB: procurement_management_db
+      POSTGRES_USER: procurement_user
+      POSTGRES_PASSWORD: procurement_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - pmw_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U procurement_user -d procurement_management_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  pmw-api:
+    build:
+      context: ./
+      dockerfile: ./Dockerfile
+    container_name: pmw-api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: 5000
+      ConnectionStrings__DefaultConnection: "Host=pmw-db;Port=5432;Database=procurement_management_db;Username=procurement_user;Password=procurement_password"
+      Images__PhysicalPath: "/app/images"
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./images:/app/images
+    depends_on:
+      pmw-db:
+        condition: service_healthy
+
+volumes:
+  pmw_pgdata:
