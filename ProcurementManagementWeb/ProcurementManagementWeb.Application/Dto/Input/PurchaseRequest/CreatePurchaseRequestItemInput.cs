@@ -14,4 +14,9 @@ public class CreatePurchaseRequestItemInput
     /// Количество товара.
     /// </summary>
     public int Quantity { get; set; }
+
+    /// <summary>
+    /// Цена единицы товара на момент создания заявки.
+    /// </summary>
+    public decimal ProductUnitPrice { get; set; }
 }
