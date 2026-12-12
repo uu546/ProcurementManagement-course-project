@@ -8,7 +8,7 @@ public enum PurchaseRequestStatusEnum
     /// <summary>
     /// Неизвестный статус.
     /// </summary>
-    Undefined = 0,
+    //Undefined = 0,
 
     /// <summary>
     /// Статус созданной заявки.

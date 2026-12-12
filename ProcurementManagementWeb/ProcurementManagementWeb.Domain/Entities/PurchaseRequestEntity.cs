@@ -23,6 +23,11 @@ public class PurchaseRequestEntity
     public int CreatedBy { get; set; }
 
     /// <summary>
+    /// ФИО пользователя-создателя.
+    /// </summary>
+    public string CreatorFullName { get; set; } = null!;
+
+    /// <summary>
     /// Статус согласования заявки.
     /// </summary>
     public PurchaseRequestStatusEnum Status { get; set; }
