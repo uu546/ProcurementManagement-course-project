@@ -18,7 +18,8 @@ public static class TokenHelper
     /// Метод генерирует токен доступа.
     /// </summary>
     /// <param name="configuration">Конфигурация.</param>
-    /// <param name="claims">Сведения пользователя.</param>
+    /// <param name="user">Пользователь.</param>
+    /// <param name="roles">Роли пользователя.</param>
     /// <returns>Токен доступа.</returns>
     public static string GenerateAccessToken(this IConfiguration configuration, ApplicationUser user,
         IList<string> roles)
@@ -29,7 +30,8 @@ public static class TokenHelper
             new(ClaimTypes.Email, user.Email ?? string.Empty),
             new(AppClaims.DepartmentId, user.DepartmentId.ToString()),
             new(AppClaims.FirstName, user.FirstName),
-            new(AppClaims.LastName, user.LastName)
+            new(AppClaims.LastName, user.LastName),
+            new(AppClaims.UserFullName, $"{user.LastName} {user.FirstName}")
         };
 
         claims.AddRange(roles.Select(role => new Claim(ClaimTypes.Role, role)));
