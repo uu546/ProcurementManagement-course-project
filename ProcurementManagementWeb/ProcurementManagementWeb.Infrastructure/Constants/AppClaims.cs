@@ -16,6 +16,11 @@ public static class AppClaims
     public const string FirstName = "first_name";
 
     /// <summary>
+    /// Claim с ФИО пользователя.
+    /// </summary>
+    public const string UserFullName = "user_full_name";
+
+    /// <summary>
     /// Claim с фамилией пользователя.
     /// </summary>
     public const string LastName = "last_name";
