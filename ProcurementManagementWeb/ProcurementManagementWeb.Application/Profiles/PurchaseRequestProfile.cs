@@ -1,7 +1,6 @@
 using AutoMapper;
 using ProcurementManagementWeb.Application.Dto.Output;
 using ProcurementManagementWeb.Domain.Entities;
-using System.Xml.Serialization;
 
 namespace ProcurementManagementWeb.Application.Profiles;
 
@@ -33,7 +32,11 @@ public class PurchaseRequestProfile : Profile
             .ForMember(dest => dest.Status,
                 opt => opt.MapFrom(src => src.Status.ToString()))
 
-            
+              .ForMember(dest => dest.CreatorFullName,
+                opt => opt.MapFrom(src => src.CreatorFullName))
+
+            .ForMember(dest => dest.CreatorFullName,
+                opt => opt.MapFrom(src => src.CreatorFullName))
 
             .ForMember(dest => dest.DepartmentName,
                 opt => opt.MapFrom(src => src.DepartmentEntity != null
