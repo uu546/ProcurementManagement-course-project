@@ -63,7 +63,7 @@ public class ProductController : ControllerBase
     {
         await _productService.CreateProductAsync(input, cancellationToken);
 
-        return Ok();
+        return StatusCode(StatusCodes.Status201Created);
     }
 
     /// <summary>
@@ -77,7 +77,7 @@ public class ProductController : ControllerBase
     {
         await _productService.UpdateProductAsync(input, cancellationToken);
 
-        return Ok();
+        return NoContent();
     }
 
     /// <summary>

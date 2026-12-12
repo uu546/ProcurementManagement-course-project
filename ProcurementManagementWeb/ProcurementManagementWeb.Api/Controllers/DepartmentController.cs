@@ -65,7 +65,7 @@ public class DepartmentController : ControllerBase
     {
         await _departmentService.CreateDepartmentAsync(input, cancellationToken);
 
-        return Ok();
+        return StatusCode(StatusCodes.Status201Created);
     }
 
     /// <summary>
@@ -79,7 +79,7 @@ public class DepartmentController : ControllerBase
     {
         await _departmentService.UpdateDepartmentAsync(input, cancellationToken);
 
-        return Ok();
+        return NoContent();
     }
 
     /// <summary>
@@ -94,6 +94,6 @@ public class DepartmentController : ControllerBase
     {
         await _departmentService.DeleteDepartmentAsync(departmentId, cancellationToken);
 
-        return Ok();
+        return NoContent();
     }
 }

@@ -70,6 +70,6 @@ public class PurchaseRequestController : ControllerBase
     {
         await _purchaseRequestService.CreatePurchaseRequestByEmployeeAsync(input, cancellationToken);
 
-        return Ok();
+        return StatusCode(StatusCodes.Status201Created);
     }
 }
