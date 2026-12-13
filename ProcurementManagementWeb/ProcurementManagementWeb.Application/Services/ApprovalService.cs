@@ -1,5 +1,4 @@
-﻿using AutoMapper;
-using FluentValidation;
+﻿using FluentValidation;
 using FluentValidation.Results;
 using Microsoft.Extensions.Logging;
 using ProcurementManagementWeb.Application.Constants;
@@ -25,13 +24,11 @@ public class ApprovalService : IApprovalService
     /// </summary>
     /// <param name="purchaseRequestRepository">Репозиторий заявок.</param>
     /// <param name="currentUser">Контекст текущего пользователя.</param>
-    /// <param name="mapper">Маппер.</param>
     /// <param name="rejectValidator">Валидатор отклонения.</param>
     /// <param name="logger">Логгер.</param>
     public ApprovalService(
         IPurchaseRequestRepository purchaseRequestRepository,
         ICurrentUserContext currentUser,
-        IMapper mapper,
         IValidator<RejectPurchaseRequestInput> rejectValidator,
         ILogger<ApprovalService> logger)
     {

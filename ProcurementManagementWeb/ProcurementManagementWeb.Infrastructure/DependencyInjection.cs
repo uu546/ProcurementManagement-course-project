@@ -12,6 +12,7 @@ using ProcurementManagementWeb.Domain.Interfaces;
 using ProcurementManagementWeb.Infrastructure.Data;
 using ProcurementManagementWeb.Infrastructure.Identity;
 using ProcurementManagementWeb.Infrastructure.Interfaces;
+using ProcurementManagementWeb.Infrastructure.Ml;
 using ProcurementManagementWeb.Infrastructure.Repositories;
 using ProcurementManagementWeb.Infrastructure.Services;
 using System.Text;
@@ -44,6 +45,7 @@ public static class DependencyInjection
         services.AddHttpContextAccessor();
 
         ServicesInit(services);
+        MlInit(services, configuration);
         AuthServicesInit(services);
         IdentityInit(services);
         AuthenticationInit(services, configuration);
@@ -62,6 +64,20 @@ public static class DependencyInjection
         services.AddScoped<IPurchaseRequestRepository, PurchaseRequestRepository>();
         services.AddScoped<IApprovalRoutingPolicy, ApprovalRoutingPolicy>();
         services.AddScoped<ICurrentUserContext, CurrentUserContext>();
+    }
+
+    /// <summary>
+    /// Метод регистрирует сервисы ML-модуля.
+    /// </summary>
+    /// <param name="services">Регистрация зависимостей.</param>
+    /// <param name="configuration">Конфигурация приложения.</param>
+    private static void MlInit(IServiceCollection services, IConfiguration configuration)
+    {
+        services.Configure<MlOptions>(configuration.GetSection("Ml"));
+        services.Configure<SsaOptions>(configuration.GetSection("Ml:Ssa"));
+
+        services.AddSingleton<IPurchaseHistoryProvider, PurchaseHistoryProvider>();
+        services.AddSingleton<IForecastProvider, ForecastProvider>();
     }
 
     /// <summary>

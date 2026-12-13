@@ -19,7 +19,11 @@
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="11.0.0" />
   </ItemGroup>
 
-  <ItemGroup>
+	<ItemGroup>
+		<None Update="Data\Ml\purchase_history.csv" CopyToOutputDirectory="PreserveNewest" />
+	</ItemGroup>
+
+	<ItemGroup>
     <ProjectReference Include="..\ProcurementManagementWeb.Application\ProcurementManagementWeb.Application.csproj" />
   </ItemGroup>
 
