@@ -78,6 +78,7 @@ public static class DependencyInjection
 
         services.AddSingleton<IPurchaseHistoryProvider, PurchaseHistoryProvider>();
         services.AddSingleton<IForecastProvider, ForecastProvider>();
+        services.AddSingleton<IForecastBacktester, ForecastBacktester>();
     }
 
     /// <summary>
