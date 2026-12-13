@@ -73,12 +73,12 @@ public class ExceptionHandlingMiddleware
                 detail = exception.Message;
                 break;
 
-            case DbUpdateException { InnerException: PostgresException { SqlState: "23503" } }:
+            case Exception when GetSqlState(exception) == "23503":
                 status = StatusCodes.Status409Conflict;
                 detail = "Нельзя удалить запись: есть связанные записи.";
                 break;
 
-            case DbUpdateException { InnerException: PostgresException { SqlState: "40001" } }:
+            case Exception when GetSqlState(exception) == "40001":
                 status = StatusCodes.Status409Conflict;
                 detail = "Заявка уже рассмотрена: параллельное решение отклонено.";
                 break;
@@ -103,5 +103,23 @@ public class ExceptionHandlingMiddleware
 
         context.Response.StatusCode = status;
         await context.Response.WriteAsJsonAsync(problem);
+    }
+
+    /// <summary>
+    /// Метод ищет SQLSTATE PostgreSQL в цепочке InnerException:
+    /// </summary>
+    /// <param name="exception">Исключение.</param>
+    /// <returns>SQLSTATE.</returns>
+    private static string? GetSqlState(Exception exception)
+    {
+        for (Exception? current = exception; current is not null; current = current.InnerException)
+        {
+            if (current is PostgresException postgres)
+            {
+                return postgres.SqlState;
+            }
+        }
+
+        return null;
     }
 }
