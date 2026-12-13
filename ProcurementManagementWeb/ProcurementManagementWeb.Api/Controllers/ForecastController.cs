@@ -14,14 +14,18 @@ namespace ProcurementManagementWeb.Api.Controllers;
 public class ForecastController : ControllerBase
 {
     private readonly IForecastService _forecastService;
+    private readonly IForecastBacktestService _forecastBacktestService;
 
     /// <summary>
     /// Конструктор.
     /// </summary>
     /// <param name="forecastService">Сервис прогноза.</param>
-    public ForecastController(IForecastService forecastService)
+    /// <param name="forecastBacktestService">Сервис бэктеста прогноза.</param>
+    public ForecastController(IForecastService forecastService,
+        IForecastBacktestService forecastBacktestService)
     {
         _forecastService = forecastService;
+        _forecastBacktestService = forecastBacktestService;
     }
 
     /// <summary>
@@ -36,6 +40,25 @@ public class ForecastController : ControllerBase
         CancellationToken cancellationToken)
     {
         ForecastOutput result = await _forecastService.GetForecastAsync(productId, cancellationToken);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Метод оценивает качество прогноза на holdout истории.
+    /// </summary>
+    /// <param name="windowSize">Окно SSA или null.</param>
+    /// <param name="seriesLength">Буфер ряда или null.</param>
+    /// <param name="holdout">Число точек.</param>
+    /// <param name="cancellationToken">Токен отмены.</param>
+    /// <returns>Метрики по сериям.</returns>
+    [HttpGet]
+    [Route("backtest")]
+    public async Task<IActionResult> GetBacktestAsync([FromQuery] int? windowSize,
+        [FromQuery] int? seriesLength, [FromQuery] int holdout, CancellationToken cancellationToken)
+    {
+        BacktestOutput result = await _forecastBacktestService
+            .GetBacktestAsync(windowSize, seriesLength, holdout == 0 ? 3 : holdout, cancellationToken);
 
         return Ok(result);
     }
