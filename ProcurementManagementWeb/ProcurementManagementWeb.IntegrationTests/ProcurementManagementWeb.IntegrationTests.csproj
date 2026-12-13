@@ -19,6 +19,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\ProcurementManagementWeb.Api\ProcurementManagementWeb.Api.csproj" />
     <ProjectReference Include="..\ProcurementManagementWeb.Infrastructure\ProcurementManagementWeb.Infrastructure.csproj" />
   </ItemGroup>
 
