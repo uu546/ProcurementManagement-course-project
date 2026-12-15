@@ -39,6 +39,33 @@ public class PurchaseRequestFlowTests : IntegrationTestBase
     }
 
     /// <summary>
+    /// Получение заявки чужого отдела: 403.
+    /// </summary>
+    [Fact]
+    public async Task Get_CrossDepartment_Returns403()
+    {
+        (int productId, decimal price) = await GetProductAsync("MON-DELL-24");
+        int requestId = await CreateRequestAsync("employee.it@demo.local", (productId, 1, price));
+
+        Authorize(await SignInAsync("employee.sales@demo.local"));
+        HttpResponseMessage get = await Client.GetAsync($"/api/purchase-request/{requestId}");
+
+        Assert.Equal(HttpStatusCode.Forbidden, get.StatusCode);
+    }
+
+    /// <summary>
+    /// Получение несуществующей заявки: 404.
+    /// </summary>
+    [Fact]
+    public async Task Get_NotFound_Returns404()
+    {
+        Authorize(await SignInAsync("employee.it@demo.local"));
+        HttpResponseMessage get = await Client.GetAsync("/api/purchase-request/999999");
+
+        Assert.Equal(HttpStatusCode.NotFound, get.StatusCode);
+    }
+
+    /// <summary>
     /// Согласование менеджером: 204 и статус Approved.
     /// </summary>
     [Fact]

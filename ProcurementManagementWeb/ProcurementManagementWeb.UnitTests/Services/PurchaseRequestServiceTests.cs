@@ -198,7 +198,7 @@ public class PurchaseRequestServiceTests
     public async Task GetPurchaseRequestByIdAsync_WhenNotFound_ThrowsKeyNotFound()
     {
         _requestRepository
-            .Setup(r => r.GetPurchaseRequestByIdAsync(42, 1, It.IsAny<CancellationToken>()))
+            .Setup(r => r.GetPurchaseRequestByIdAsync(42, It.IsAny<CancellationToken>()))
             .ReturnsAsync((PurchaseRequestEntity?)null);
 
         await Assert.ThrowsAsync<KeyNotFoundException>(() =>
@@ -212,7 +212,7 @@ public class PurchaseRequestServiceTests
     public async Task GetPurchaseRequestByIdAsync_WhenOtherDepartment_ThrowsUnauthorizedAccess()
     {
         _requestRepository
-            .Setup(r => r.GetPurchaseRequestByIdAsync(42, 1, It.IsAny<CancellationToken>()))
+            .Setup(r => r.GetPurchaseRequestByIdAsync(42, It.IsAny<CancellationToken>()))
             .ReturnsAsync(new PurchaseRequestEntity { Id = 42, CreatorDepartmentId = 2 });
 
         await Assert.ThrowsAsync<UnauthorizedAccessException>(() =>

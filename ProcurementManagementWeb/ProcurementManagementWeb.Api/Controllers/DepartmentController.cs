@@ -30,6 +30,7 @@ public class DepartmentController : ControllerBase
     /// <param name="cancellationToken">Токен отмены.</param>
     /// <returns>Список отделов.</returns>
     [HttpGet]
+    [AllowAnonymous]
     public async Task<IActionResult> GetDepartmentsAsync(CancellationToken cancellationToken)
     {
         IReadOnlyList<DepartmentOutput> result = await _departmentService.GetDepartmentsAsync(cancellationToken);

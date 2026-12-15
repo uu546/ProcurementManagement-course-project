@@ -49,15 +49,14 @@ public class PurchaseRequestRepository : IPurchaseRequestRepository
 
     /// <inheritdoc />
     public async Task<PurchaseRequestEntity?> GetPurchaseRequestByIdAsync(int requestId,
-        int departmentId, CancellationToken cancellationToken = default)
+        CancellationToken cancellationToken = default)
     {
         PurchaseRequestEntity? result = await _db.PurchaseRequests
             .AsNoTracking()
             .Include(p => p.PurchaseRequestItemEntities)
                 .ThenInclude(p => p.ProductEntity)
             .Include(p => p.DepartmentEntity)
-            .FirstOrDefaultAsync(r => r.Id == requestId &&
-                r.CreatorDepartmentId == departmentId, cancellationToken);
+            .FirstOrDefaultAsync(r => r.Id == requestId, cancellationToken);
 
         return result;
     }

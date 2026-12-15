@@ -24,7 +24,7 @@ public interface IPurchaseRequestRepository
     /// <param name="requestId">Id заявки.</param>
     /// <param name="cancellationToken">Токен отмены.</param>
     /// <returns>Данные заявки.</returns>
-    Task<PurchaseRequestEntity?> GetPurchaseRequestByIdAsync(int requestId, int departmentId,
+    Task<PurchaseRequestEntity?> GetPurchaseRequestByIdAsync(int requestId,
         CancellationToken cancellationToken = default);
 
     /// <summary>

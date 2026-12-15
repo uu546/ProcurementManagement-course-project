@@ -84,7 +84,7 @@ public class PurchaseRequestService : IPurchaseRequestService
         try
         {
             PurchaseRequestEntity? entity = await _purchaseRequestRepository.GetPurchaseRequestByIdAsync(
-                purchaseRequestId, _currentUser.DepartmentId, cancellationToken);
+                purchaseRequestId, cancellationToken);
 
             if (entity is null)
             {
