@@ -1,1 +1,13 @@
-<router-outlet/>
+<div class="app">
+  @if (isAuthenticated()) {
+    <app-header class="header" />
+  }
+
+  <main class="main" [class.main--offset]="isAuthenticated()">
+    <router-outlet />
+  </main>
+
+  <footer class="footer">
+    <div class="container">ProcurementManagementWeb</div>
+  </footer>
+</div>

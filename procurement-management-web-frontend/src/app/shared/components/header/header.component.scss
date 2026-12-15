@@ -1,0 +1,71 @@
+.app-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 40;
+  padding-block: 16px;
+  background: linear-gradient(100deg, var(--ink) 0%, var(--ink-2) 55%, #14343a 100%);
+  border-bottom: 2px solid var(--amber);
+  box-shadow: var(--shadow-1);
+}
+
+.app-header .container {
+  display: flex;
+  align-items: center;
+  column-gap: 30px;
+}
+
+.app-header__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text-invert);
+}
+
+.app-header__mark {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: conic-gradient(from 210deg, var(--amber), var(--magenta), var(--teal), var(--amber));
+  box-shadow: 0 0 0 2px rgb(246 243 236 / 0.25) inset;
+}
+
+.app-header__link {
+  color: rgb(246 243 236 / 0.78);
+  text-decoration: none;
+
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+  &:hover {
+    background: rgb(255 255 255 / 0.08);
+    color: var(--text-invert);
+  }
+  &--active {
+    background: rgb(224 122 0 / 0.22);
+    color: var(--amber-soft);
+  }
+}
+
+.app-header__user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.app-header__name {
+  color: var(--text-invert);
+  font: 600 13px/1 var(--font);
+}
+.app-header__logout {
+  --btn-fg: var(--text-invert);
+  border-color: rgb(246 243 236 / 0.35);
+  padding: 8px 12px;
+}
+
+@media (max-width: 720px) {
+  .app-header__name {
+    display: none;
+  }
+}

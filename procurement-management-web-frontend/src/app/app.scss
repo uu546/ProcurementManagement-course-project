@@ -1,0 +1,30 @@
+.app {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100dvh;
+}
+
+.header {
+  grid-row: 1;
+}
+
+.main {
+  grid-row: 2;
+}
+
+/* Шапка fixed: отступ нужен только когда она отрисована. */
+.main--offset {
+  margin-top: 70px;
+}
+
+.footer {
+  grid-row: 3;
+  border-top: 1px solid var(--line);
+  color: var(--text-muted);
+}
+
+.footer .container {
+  padding-block: 14px;
+  font-size: 12px;
+  text-align: center;
+}

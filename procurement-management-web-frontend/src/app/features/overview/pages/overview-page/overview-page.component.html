@@ -1,1 +1,52 @@
-<p>overview-page.component works!</p>
+<section class="overview">
+  <div class="container">
+    <header class="overview__head rise">
+      <h1 class="overview__title">Панель сессии</h1>
+      <p class="overview__lead">
+        Данные ниже читаются из claims access-токена — отдел всегда берётся из токена, не из запроса.
+      </p>
+    </header>
+
+    @if (notice(); as message) {
+      <div class="alert alert--info rise" role="status">{{ message }}</div>
+    }
+    @if (error(); as message) {
+      <div class="alert alert--danger rise" role="alert">{{ message }}</div>
+    }
+
+    @if (session(); as session) {
+      <div class="overview__grid">
+        <article class="card overview__card rise rise--1">
+          <span class="overview__label">Пользователь</span>
+          <strong class="overview__value">{{ session.fullName }}</strong>
+          <span class="overview__meta">{{ session.email }} · Id {{ session.userId }}</span>
+        </article>
+
+        <article class="card overview__card rise rise--2">
+          <span class="overview__label">Отдел</span>
+          <strong class="overview__value">Id {{ session.departmentId }}</strong>
+          <span class="overview__meta">Граница видимости заявок и прогнозов</span>
+        </article>
+
+        <article class="card overview__card rise rise--3">
+          <span class="overview__label">Роль</span>
+          <strong class="overview__value">{{ roleLabel() }}</strong>
+          <span class="overview__meta">{{ session.roles.join(', ') }}</span>
+        </article>
+
+        <article class="card overview__card rise rise--3">
+          <span class="overview__label">Access-токен</span>
+          <strong class="overview__value">{{ expiresInMinutes() }} мин</strong>
+          <span class="overview__meta">до истечения; 401 обновляется интерцептором</span>
+        </article>
+      </div>
+
+      <div class="overview__actions rise rise--3">
+        <button class="btn btn--teal" type="button" [disabled]="refreshing()" (click)="onRefreshTokens()">
+          {{ refreshing() ? 'Обновляем…' : 'Обновить токены вручную' }}
+        </button>
+        <button class="btn btn--ghost" type="button" (click)="onLogout()">Выйти из аккаунта</button>
+      </div>
+    }
+  </div>
+</section>

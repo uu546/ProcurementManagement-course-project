@@ -1,1 +1,22 @@
-<p>header.component works!</p>
+<header class="app-header">
+  <div class="container">
+    <a class="app-header__brand" routerLink="/overview">
+      <span class="app-header__mark" aria-hidden="true"></span>
+      <span>Procurement Management</span>
+    </a>
+
+    <nav aria-label="Основная навигация">
+      <a class="app-header__link" routerLink="/overview" routerLinkActive="app-header__link--active">Обзор</a>
+    </nav>
+
+    <div class="app-header__user">
+      @if (session(); as session) {
+        <span class="app-header__name">{{ session.fullName }}</span>
+        <span class="badge badge--role">
+          {{ session.roles.includes('DepartmentManager') ? 'Менеджер' : 'Сотрудник' }}
+        </span>
+        <button class="btn btn--ghost app-header__logout" type="button" (click)="onLogout()">Выйти</button>
+      }
+    </div>
+  </div>
+</header>
