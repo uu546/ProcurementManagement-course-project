@@ -1,1 +1,72 @@
-<p>sign-up-form.component works!</p>
+<form class="auth-form card rise rise--2" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+  <h2 class="auth-form__title">Регистрация сотрудника</h2>
+  <p class="auth-form__hint">Роль Employee назначается автоматически. 
+    <!-- Менеджеры создаются администратором. -->
+  </p>
+
+  @if (error(); as message) {
+    <div class="alert alert--danger" role="alert">{{ message }}</div>
+  }
+
+  <div class="auth-form__grid">
+    <label class="field">
+      <span class="field__label">Имя</span>
+      <input class="field__control" formControlName="firstName" autocomplete="given-name" />
+      @if (form.controls.firstName.invalid && form.controls.firstName.touched) {
+        <span class="field__error">Имя обязательно.</span>
+      }
+    </label>
+    <label class="field">
+      <span class="field__label">Фамилия</span>
+      <input class="field__control" formControlName="lastName" autocomplete="family-name" />
+      @if (form.controls.lastName.invalid && form.controls.lastName.touched) {
+        <span class="field__error">Фамилия обязательна.</span>
+      }
+    </label>
+  </div>
+
+  <label class="field">
+    <span class="field__label">Email</span>
+    <input class="field__control" type="email" formControlName="email" autocomplete="username" />
+    @if (form.controls.email.invalid && form.controls.email.touched) {
+      <span class="field__error">Укажите корректный email.</span>
+    }
+  </label>
+
+  <label class="field">
+    <span class="field__label">Пароль (не менее 8 символов)</span>
+    <input class="field__control" type="password" formControlName="password" autocomplete="new-password" />
+    @if (form.controls.password.invalid && form.controls.password.touched) {
+      <span class="field__error">Минимум 8 символов.</span>
+    }
+  </label>
+
+  <label class="field">
+    <span class="field__label">Подтвердите пароль</span>
+    <input class="field__control" type="password" formControlName="passwordConfirm" autocomplete="new-password" />
+    @if (form.controls.passwordConfirm.touched) {
+      @if (form.controls.passwordConfirm.hasError('required')) {
+        <span class="field__error">Подтвердите пароль.</span>
+      } @else if (form.hasError('passwordsMismatch')) {
+        <span class="field__error">Пароли не совпадают.</span>
+      }
+    }
+  </label>
+
+  <label class="field">
+    <span class="field__label">Отдел</span>
+    <select class="field__control" formControlName="departmentId">
+      <option [ngValue]="null" disabled>Выберите отдел</option>
+      @for (department of departments(); track department.id) {
+        <option [ngValue]="department.id">{{ department.name }} ({{ department.code }})</option>
+      }
+    </select>
+    @if (form.controls.departmentId.invalid && form.controls.departmentId.touched) {
+      <span class="field__error">Отдел обязателен.</span>
+    }
+  </label>
+
+  <button class="btn btn--teal btn--block" type="submit" [disabled]="loading()">
+    {{ loading() ? 'Создаём аккаунт…' : 'Зарегистрироваться' }}
+  </button>
+</form>

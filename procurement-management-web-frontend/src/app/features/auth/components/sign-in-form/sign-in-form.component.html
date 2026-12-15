@@ -1,1 +1,40 @@
-<p>sign-in-form.component works!</p>
+<form class="auth-form card rise rise--2" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+  <h2 class="auth-form__title">Вход в систему</h2>
+  <p class="auth-form__hint">Демо-доступ: employee.it&#64;demo.local / demo</p>
+
+  @if (error(); as message) {
+    <div class="alert alert--danger" role="alert">{{ message }}</div>
+  }
+
+  <label class="field">
+    <span class="field__label">Email</span>
+    <input
+      class="field__control"
+      type="email"
+      formControlName="email"
+      autocomplete="username"
+      [class.field__control--invalid]="form.controls.email.invalid && form.controls.email.touched"
+    />
+    @if (form.controls.email.invalid && form.controls.email.touched) {
+      <span class="field__error">Укажите корректный email.</span>
+    }
+  </label>
+
+  <label class="field">
+    <span class="field__label">Пароль</span>
+    <input
+      class="field__control"
+      type="password"
+      formControlName="password"
+      autocomplete="current-password"
+      [class.field__control--invalid]="form.controls.password.invalid && form.controls.password.touched"
+    />
+    @if (form.controls.password.invalid && form.controls.password.touched) {
+      <span class="field__error">Пароль обязателен.</span>
+    }
+  </label>
+
+  <button class="btn btn--accent btn--block" type="submit" [disabled]="loading()">
+    {{ loading() ? 'Входим…' : 'Войти' }}
+  </button>
+</form>

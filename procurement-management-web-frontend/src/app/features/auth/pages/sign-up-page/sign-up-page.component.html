@@ -1,1 +1,22 @@
-<p>sign-up-page.component works!</p>
+<section class="auth-page">
+  <div class="container">
+    <div class="auth-page__hero rise rise--1">
+      <span class="auth-page__kicker">Регистрация</span>
+      <h1 class="auth-page__title">Присоединитесь к отделу</h1>
+      <p class="auth-page__lead">
+        Выберите отдел — и заявки будут автоматически маршрутизироваться его менеджеру. Видимость заявок ограничена
+        вашим отделом.
+      </p>
+    </div>
+
+    <div class="auth-page__form">
+      <app-sign-up-form
+        [departments]="departments()"
+        [loading]="loading()"
+        [error]="error()"
+        (submitted)="onSignUp($event)"
+      />
+      <p class="auth-page__switch">Уже есть аккаунт? <a routerLink="/sign-in">Войти</a></p>
+    </div>
+  </div>
+</section>

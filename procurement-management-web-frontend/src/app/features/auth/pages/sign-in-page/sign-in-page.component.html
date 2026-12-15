@@ -1,1 +1,17 @@
-<p>sign-in-page.component works!</p>
+<section class="auth-page">
+  <div class="container">
+    <div class="auth-page__hero rise rise--1">
+      <span class="auth-page__kicker">Аутентификация</span>
+      <h1 class="auth-page__title">Закупки без ручной маршрутизации</h1>
+      <p class="auth-page__lead">
+        Заявка сама уходит менеджеру вашего отдела, а ML-модель подсказывает, сколько товара понадобится в следующем
+        месяце.
+      </p>
+    </div>
+
+    <div class="auth-page__form">
+      <app-sign-in-form [loading]="loading()" [error]="error()" (submitted)="onSignIn($event)" />
+      <p class="auth-page__switch">Нет аккаунта? <a routerLink="/sign-up">Зарегистрироваться</a></p>
+    </div>
+  </div>
+</section>
