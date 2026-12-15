@@ -1,0 +1,32 @@
+<form class="department-form card" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+  <h2 class="department-form__title">{{ isEdit() ? 'Изменение отдела' : 'Новый отдел' }}</h2>
+
+  @if (error(); as message) {
+    <div class="alert alert--danger" role="alert">{{ message }}</div>
+  }
+
+  <div class="department-form__grid">
+    <label class="field">
+      <span class="field__label">Код (неизменяемый)</span>
+      <input class="field__control" formControlName="code" placeholder="IT" />
+      @if (form.controls.code.invalid && form.controls.code.touched) {
+        <span class="field__error">2–20 символов: латиница верхнего регистра, цифры, _ -</span>
+      }
+    </label>
+
+    <label class="field">
+      <span class="field__label">Название</span>
+      <input class="field__control" formControlName="name" />
+      @if (form.controls.name.invalid && form.controls.name.touched) {
+        <span class="field__error">Название обязательно, не длиннее 200 символов.</span>
+      }
+    </label>
+  </div>
+
+  <div class="department-form__actions">
+    <button class="btn btn--teal" type="submit" [disabled]="loading()">
+      {{ loading() ? 'Сохраняем…' : 'Сохранить' }}
+    </button>
+    <button class="btn btn--ghost" type="button" (click)="onClose()">Отмена</button>
+  </div>
+</form>

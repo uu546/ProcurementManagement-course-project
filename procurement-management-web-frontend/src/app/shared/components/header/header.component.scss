@@ -16,6 +16,11 @@
   column-gap: 30px;
 }
 
+.app-header nav {
+  display: flex;
+  gap: 4px;
+}
+
 .app-header__brand {
   display: flex;
   align-items: center;
@@ -33,6 +38,9 @@
 }
 
 .app-header__link {
+  padding: 8px 12px;
+  border-radius: var(--radius-s);
+  font: 600 13px/1 var(--font);
   color: rgb(246 243 236 / 0.78);
   text-decoration: none;
 
@@ -53,6 +61,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  margin-left: auto;
 }
 .app-header__name {
   color: var(--text-invert);
@@ -64,8 +73,22 @@
   padding: 8px 12px;
 }
 
+@media (max-width: 900px) {
+  .app-header .container {
+    column-gap: 14px;
+  }
+
+  .app-header__link {
+    padding: 8px;
+  }
+}
+
 @media (max-width: 720px) {
   .app-header__name {
+    display: none;
+  }
+
+  .app-header__brand span:not(.app-header__mark) {
     display: none;
   }
 }

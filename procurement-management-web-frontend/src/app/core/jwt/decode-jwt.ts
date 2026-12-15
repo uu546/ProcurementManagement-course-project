@@ -10,7 +10,6 @@ export interface JwtPayload {
   user_full_name?: string;
 }
 
-
 const CLAIM_ALIASES: Record<string, string> = {
   'http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier': 'sub',
   'http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress': 'email',

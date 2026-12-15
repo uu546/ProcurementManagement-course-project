@@ -1,0 +1,28 @@
+.department-form {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  border-left: 4px solid var(--teal);
+}
+
+.department-form__title {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.department-form__grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 14px;
+}
+
+.department-form__actions {
+  display: flex;
+  gap: 10px;
+}
+
+@media (max-width: 560px) {
+  .department-form__grid {
+    grid-template-columns: 1fr;
+  }
+}

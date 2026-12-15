@@ -136,7 +136,6 @@ export class AuthService {
    */
   private toSession(tokens: TokenOutput): Session {
     const payload = decodeJwt(tokens.accessToken) ?? {};
-    console.log(payload)
     const roles = Array.isArray(payload.role) ? payload.role : payload.role ? [payload.role] : [];
 
     return {

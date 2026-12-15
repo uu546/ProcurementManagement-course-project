@@ -1,0 +1,24 @@
+<article class="product-card card">
+  <div class="product-card__media">
+    <img
+      class="product-card__image"
+      [src]="imageSrc()"
+      [alt]="product().name"
+      loading="lazy"
+      (error)="onImageError()"
+    />
+  </div>
+
+  <div class="product-card__body">
+    <span class="product-card__code">{{ product().code }}</span>
+    <h3 class="product-card__name">{{ product().name }}</h3>
+    <strong class="product-card__price">{{ product().price | currency: 'RUB' }}</strong>
+  </div>
+
+  @if (canManage()) {
+    <div class="product-card__actions">
+      <button class="btn btn--ghost" type="button" (click)="onEdit()">Изменить</button>
+      <button class="btn btn--danger" type="button" (click)="onRemove()">Удалить</button>
+    </div>
+  }
+</article>

@@ -21,6 +21,22 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/overview/pages/overview-page/overview-page.component').then((m) => m.OverviewPageComponent),
   },
+  {
+    path: 'products',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/catalog/pages/product-list-page/product-list-page.component').then(
+        (m) => m.ProductListPageComponent,
+      ),
+  },
+  {
+    path: 'departments',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/catalog/pages/department-list-page/department-list-page.component').then(
+        (m) => m.DepartmentListPageComponent,
+      ),
+  },
   { path: '', pathMatch: 'full', redirectTo: 'overview' },
   { path: '**', redirectTo: 'overview' },
 ];

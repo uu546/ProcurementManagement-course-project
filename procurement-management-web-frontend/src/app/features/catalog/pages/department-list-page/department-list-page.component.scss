@@ -1,0 +1,30 @@
+.department-list-page {
+  padding-block: 32px 48px;
+}
+
+.department-list-page .container {
+  display: grid;
+  row-gap: 20px;
+}
+
+.department-list-page__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.department-list-page__title {
+  font-size: 30px;
+  font-weight: 900;
+}
+
+.department-list-page__lead {
+  margin-top: 6px;
+  color: var(--text-muted);
+}
+
+.department-list-page__hint {
+  color: var(--text-muted);
+}

@@ -1,0 +1,55 @@
+<section class="product-list-page">
+  <div class="container">
+    <header class="product-list-page__head rise">
+      <div>
+        <h1 class="product-list-page__title">Каталог товаров</h1>
+        <p class="product-list-page__lead">Цены каталога используются при создании заявки и в расчёте прогноза.</p>
+      </div>
+      @if (canManage()) {
+        <button class="btn btn--accent" type="button" (click)="onOpenCreate()">Добавить товар</button>
+      }
+    </header>
+
+    <div class="product-list-page__toolbar rise rise--1">
+      <label class="field product-list-page__search">
+        <span class="field__label">Поиск по названию или коду</span>
+        <input class="field__control" type="search" [value]="search()" (input)="onSearch($event)" />
+      </label>
+      <span class="product-list-page__count">Найдено: {{ filtered().length }}</span>
+    </div>
+
+    @if (error(); as message) {
+      <div class="alert alert--danger" role="alert">{{ message }}</div>
+    }
+    @if (actionError(); as message) {
+      <div class="alert alert--danger" role="alert">{{ message }}</div>
+    }
+
+    @if (formOpen()) {
+      <app-product-form
+        [product]="editing()"
+        [loading]="saving()"
+        [error]="formError()"
+        (submitted)="onSubmit($event)"
+        (closed)="onCloseForm()"
+      />
+    }
+
+    @if (loading()) {
+      <p class="product-list-page__hint">Загрузка каталога…</p>
+    } @else if (filtered().length === 0) {
+      <p class="product-list-page__hint">Ничего не найдено. Измените запрос или добавьте товар.</p>
+    }
+
+    <div class="product-list-page__grid">
+      @for (product of filtered(); track product.id) {
+        <app-product-card
+          [product]="product"
+          [canManage]="canManage()"
+          (edit)="onOpenEdit($event)"
+          (remove)="onDelete($event)"
+        />
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,45 @@
+<section class="department-list-page">
+  <div class="container">
+    <header class="department-list-page__head rise">
+      <div>
+        <h1 class="department-list-page__title">Отделы</h1>
+        <p class="department-list-page__lead">
+          Отдел определяет маршрут согласования заявок и границу видимости прогноза.
+        </p>
+      </div>
+      @if (canManage()) {
+        <button class="btn btn--teal" type="button" (click)="onOpenCreate()">Добавить отдел</button>
+      }
+    </header>
+
+    @if (error(); as message) {
+      <div class="alert alert--danger" role="alert">{{ message }}</div>
+    }
+    @if (actionError(); as message) {
+      <div class="alert alert--danger" role="alert">{{ message }}</div>
+    }
+
+    @if (formOpen()) {
+      <app-department-form
+        [department]="editing()"
+        [loading]="saving()"
+        [error]="formError()"
+        (submitted)="onSubmit($event)"
+        (closed)="onCloseForm()"
+      />
+    }
+
+    @if (loading()) {
+      <p class="department-list-page__hint">Загрузка справочника…</p>
+    } @else if (departments().length === 0) {
+      <p class="department-list-page__hint">Справочник пуст. Добавьте первый отдел.</p>
+    } @else {
+      <app-department-table
+        [departments]="departments()"
+        [canManage]="canManage()"
+        (edit)="onOpenEdit($event)"
+        (remove)="onDelete($event)"
+      />
+    }
+  </div>
+</section>
