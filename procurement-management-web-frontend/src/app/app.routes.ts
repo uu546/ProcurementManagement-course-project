@@ -61,6 +61,12 @@ export const routes: Routes = [
         (m) => m.PurchaseRequestDetailPageComponent,
       ),
   },
+  {
+    path: 'approval',
+    canActivate: [authGuard, roleGuard('DepartmentManager')],
+    loadComponent: () =>
+      import('./features/approval/pages/approval-page/approval-page.component').then((m) => m.ApprovalPageComponent),
+  },
   { path: '', pathMatch: 'full', redirectTo: 'overview' },
   { path: '**', redirectTo: 'overview' },
 ];

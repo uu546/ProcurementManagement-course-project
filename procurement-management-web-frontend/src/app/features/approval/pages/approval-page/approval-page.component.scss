@@ -1,0 +1,66 @@
+.approval-page {
+  padding-block: 32px 48px;
+}
+.approval-page .container {
+  display: grid;
+  row-gap: 20px;
+}
+.approval-page__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.approval-page__title {
+  font-size: 30px;
+  font-weight: 900;
+}
+.approval-page__lead {
+  margin-top: 6px;
+  max-width: 680px;
+  color: var(--text-muted);
+}
+.approval-page__toolbar {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.approval-page__tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.approval-page__tab--active {
+  --btn-bg: var(--ink);
+  --btn-fg: var(--text-invert);
+  border-color: var(--ink);
+}
+.approval-page__search {
+  flex: 1;
+  min-width: 220px;
+}
+.approval-page__count {
+  padding-bottom: 12px;
+  font: 700 13px/1 var(--font);
+  color: var(--text-muted);
+}
+.approval-page__hint {
+  color: var(--text-muted);
+}
+.approval-page__list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.approval-page__item {
+  display: grid;
+  row-gap: 12px;
+}
+@media (max-width: 900px) {
+  .approval-page__list {
+    grid-template-columns: 1fr;
+  }
+}

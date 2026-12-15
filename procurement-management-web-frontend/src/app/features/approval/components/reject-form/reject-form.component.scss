@@ -1,0 +1,16 @@
+.reject-form {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+  border-left: 4px solid var(--danger);
+}
+
+.reject-form__title { font-size: 17px; font-weight: 800; }
+.reject-form__hint { color: var(--text-muted); font-size: 13px; }
+.reject-form__textarea { resize: vertical; min-height: 84px; font-family: var(--font); }
+.reject-form__counter {
+  justify-self: end;
+  font: 600 12px/1 var(--mono);
+  color: var(--text-muted);
+}
+.reject-form__actions { display: flex; gap: 10px; }

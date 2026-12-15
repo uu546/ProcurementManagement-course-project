@@ -1,0 +1,29 @@
+<form class="reject-form card" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+  <h3 class="reject-form__title">Отклонение заявки №{{ purchaseRequestId() }}</h3>
+  <p class="reject-form__hint">Комментарий обязателен: сотрудник увидит причину в своей заявке.</p>
+
+  @if (error(); as message) {
+    <div class="alert alert--danger" role="alert">{{ message }}</div>
+  }
+
+  <label class="field">
+    <span class="field__label">Причина отклонения</span>
+    <textarea
+      class="field__control reject-form__textarea"
+      rows="3"
+      formControlName="comment"
+      placeholder="Например: нет бюджета на текущий квартал"
+    ></textarea>
+    <span class="reject-form__counter">{{ commentLength() }} / 500</span>
+    @if (form.controls.comment.invalid && form.controls.comment.touched) {
+      <span class="field__error">Комментарий обязателен, не длиннее 500 символов.</span>
+    }
+  </label>
+
+  <div class="reject-form__actions">
+    <button class="btn btn--danger" type="submit" [disabled]="loading()">
+      {{ loading() ? 'Отклоняем…' : 'Отклонить заявку' }}
+    </button>
+    <button class="btn btn--ghost" type="button" (click)="onCancel()">Отмена</button>
+  </div>
+</form>

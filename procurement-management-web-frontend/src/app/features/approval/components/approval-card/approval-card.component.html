@@ -1,0 +1,48 @@
+<article class="approval-card card">
+  <div class="approval-card__head">
+    <a class="approval-card__number" [routerLink]="['/purchase-request', request().id]">
+      Заявка №{{ request().id }}
+    </a>
+    <app-purchase-status-badge [status]="request().status" />
+  </div>
+
+  <dl class="approval-card__meta">
+    <div class="approval-card__meta-row">
+      <dt>Создатель</dt>
+      <dd>{{ request().creatorFullName }}</dd>
+    </div>
+    <div class="approval-card__meta-row">
+      <dt>Создана</dt>
+      <dd>{{ request().createdAt | date: 'dd.MM.yyyy HH:mm' }}</dd>
+    </div>
+    @if (request().decidedAt) {
+      <div class="approval-card__meta-row">
+        <dt>Решение</dt>
+        <dd>{{ request().decidedAt | date: 'dd.MM.yyyy HH:mm' }} · Id {{ request().decidedBy }}</dd>
+      </div>
+    }
+  </dl>
+
+  <strong class="approval-card__total">{{ request().totalAmount | currency: 'RUB' : 'symbol' : '1.0-2' }}</strong>
+
+  <button class="btn btn--ghost approval-card__toggle" type="button" (click)="onToggleItems()">
+    {{ expanded() ? 'Скрыть позиции' : 'Показать позиции' }}
+  </button>
+
+  @if (expanded()) {
+    <app-purchase-request-items-table [items]="request().items" />
+  }
+
+  @if (request().decisionComment) {
+    <p class="approval-card__comment">Причина отклонения: {{ request().decisionComment }}</p>
+  }
+
+  @if (canDecide()) {
+    <div class="approval-card__actions">
+      <button class="btn btn--teal" type="button" [disabled]="deciding()" (click)="onApprove()">
+        {{ deciding() ? 'Обработка…' : 'Согласовать' }}
+      </button>
+      <button class="btn btn--danger" type="button" [disabled]="deciding()" (click)="onReject()">Отклонить</button>
+    </div>
+  }
+</article>

@@ -1,0 +1,75 @@
+<section class="approval-page">
+  <div class="container">
+    <header class="approval-page__head rise">
+      <div>
+        <h1 class="approval-page__title">Согласование</h1>
+        <p class="approval-page__lead">
+          Заявки вашего отдела маршрутизируются автоматически. Первое решение окончательно: повторное согласование
+          невозможно.
+        </p>
+      </div>
+      <button class="btn btn--ghost" type="button" (click)="onReload()">Обновить</button>
+    </header>
+
+    <div class="approval-page__toolbar rise rise--1">
+      <div class="approval-page__tabs" role="group" aria-label="Статус заявок">
+        <button class="btn btn--ghost" type="button"
+          [class.approval-page__tab--active]="status() === 'PendingApproval'"
+          (click)="onTab('PendingApproval')">Очередь</button>
+        <button class="btn btn--ghost" type="button"
+          [class.approval-page__tab--active]="status() === 'Approved'"
+          (click)="onTab('Approved')">Согласованные</button>
+        <button class="btn btn--ghost" type="button"
+          [class.approval-page__tab--active]="status() === 'Rejected'"
+          (click)="onTab('Rejected')">Отклонённые</button>
+      </div>
+
+      <label class="field approval-page__search">
+        <span class="field__label">Поиск по номеру или создателю</span>
+        <input class="field__control" type="search" [value]="search()" (input)="onSearch($event)" />
+      </label>
+      <span class="approval-page__count">Показано: {{ filtered().length }}</span>
+    </div>
+
+    @if (notice(); as message) {
+      <div class="alert alert--info rise" role="status">{{ message }}</div>
+    }
+    @if (decisionError(); as message) {
+      <div class="alert alert--danger rise" role="alert">{{ message }}</div>
+    }
+    @if (listError(); as message) {
+      <div class="alert alert--danger" role="alert">{{ message }}</div>
+    }
+    @if (loading()) {
+      <p class="approval-page__hint">Загрузка заявок…</p>
+    } @else if (filtered().length === 0) {
+      <p class="approval-page__hint">
+        @if (isQueue()) { Очередь пуста: все заявки отдела рассмотрены. }
+        @else { Заявок с этим статусом пока нет. }
+      </p>
+    }
+
+    <div class="approval-page__list">
+      @for (request of filtered(); track request.id) {
+        <div class="approval-page__item rise">
+          <app-approval-card
+            [request]="request"
+            [deciding]="decidingId() === request.id"
+            [canDecide]="isQueue()"
+            (approve)="onApprove($event)"
+            (reject)="onRejectStart($event)"
+          />
+          @if (rejectingId() === request.id) {
+            <app-reject-form
+              [purchaseRequestId]="request.id"
+              [loading]="decidingId() === request.id"
+              [error]="decisionError()"
+              (submitted)="onRejectSubmit($event)"
+              (cancelled)="onRejectCancel()"
+            />
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>
