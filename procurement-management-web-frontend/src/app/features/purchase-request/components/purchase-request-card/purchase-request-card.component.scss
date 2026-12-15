@@ -1,0 +1,77 @@
+.purchase-request-card {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  border-left: 4px solid var(--line-strong);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-2);
+  }
+}
+
+.purchase-request-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.purchase-request-card__number {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--amber);
+  }
+}
+
+.purchase-request-card__meta {
+  display: grid;
+  gap: 6px;
+}
+
+.purchase-request-card__meta-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+
+  dt {
+    color: var(--text-muted);
+  }
+
+  dd {
+    font-weight: 600;
+    text-align: right;
+  }
+}
+
+.purchase-request-card__comment {
+  padding: 10px 12px;
+  border-radius: var(--radius-s);
+  background: var(--danger-soft);
+  color: #7c1a14;
+  font-size: 13px;
+}
+
+.purchase-request-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.purchase-request-card__total {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--amber);
+}

@@ -1,0 +1,33 @@
+<section class="purchase-request-create-page">
+  <div class="container">
+    <header class="purchase-request-create-page__head rise">
+      <div>
+        <h1 class="purchase-request-create-page__title">Новая заявка</h1>
+        <p class="purchase-request-create-page__lead">
+          Согласующий определяется автоматически: менеджер вашего отдела. Выбор вручную не требуется.
+        </p>
+      </div>
+      <a class="btn btn--ghost" routerLink="/purchase-request">К списку заявок</a>
+    </header>
+
+    @if (catalogError(); as message) {
+      <div class="alert alert--danger" role="alert">{{ message }}</div>
+    }
+    @if (priceConflict()) {
+      <div class="alert alert--info" role="status">
+        Цены в каталоге изменились. Обновите цены и проверьте позиции перед повторной отправкой.
+        <button class="btn btn--teal purchase-request-create-page__reload" type="button" (click)="onReloadPrices()">
+          Обновить цены
+        </button>
+      </div>
+    }
+
+    <app-purchase-request-form
+      [products]="products()"
+      [loading]="saving()"
+      [error]="error()"
+      (submitted)="onSubmit($event)"
+      (cancelled)="onCancel()"
+    />
+  </div>
+</section>

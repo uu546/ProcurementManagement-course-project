@@ -1,0 +1,81 @@
+import { Component, computed, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
+import { AuthService } from '../../../../core/auth/auth.service';
+import { PurchaseRequestCardComponent } from '../../components/purchase-request-card/purchase-request-card.component';
+import { PurchaseRequestStatus } from '../../models/purchase-request-status';
+import { PurchaseRequestService } from '../../services/purchase-request.service';
+
+/** Страница списка заявок своего отдела. */
+@Component({
+  imports: [RouterLink, PurchaseRequestCardComponent],
+  selector: 'app-purchase-request-list-page',
+  styleUrl: './purchase-request-list-page.component.scss',
+  templateUrl: './purchase-request-list-page.component.html',
+})
+export class PurchaseRequestListPageComponent {
+  /** Сервис заявок на закупку. */
+  private readonly purchaseRequestService = inject(PurchaseRequestService);
+
+  /** Сервис аутентификации. */
+  private readonly auth = inject(AuthService);
+
+  /** Список заявок как сигнал компонента. */
+  protected readonly requests = toSignal(this.purchaseRequestService.requests$, { initialValue: [] });
+
+  /** Признак загрузки как сигнал компонента. */
+  protected readonly loading = toSignal(this.purchaseRequestService.loading$, { initialValue: false });
+
+  /** Ошибка загрузки как сигнал компонента. */
+  protected readonly error = toSignal(this.purchaseRequestService.error$, { initialValue: null });
+
+  /** Сессия пользователя как сигнал компонента. */
+  private readonly session = toSignal(this.auth.session$, { initialValue: this.auth.getSession() });
+
+  /** Признак роли сотрудника: создание заявок доступно только сотрудникам. */
+  protected readonly canCreate = computed(() => this.session()?.roles.includes('Employee') ?? false);
+
+  /** Активный фильтр по статусу. */
+  protected readonly status = signal<PurchaseRequestStatus | null>(null);
+
+  /** Строка поиска по номеру и создателю. */
+  protected readonly search = signal('');
+
+  /** Отфильтрованный список заявок. */
+  protected readonly filtered = computed(() => {
+    const query = this.search().trim().toLowerCase();
+    const requests = this.requests();
+
+    return query
+      ? requests.filter(
+          (request) => String(request.id).includes(query) || request.creatorFullName.toLowerCase().includes(query),
+        )
+      : requests;
+  });
+
+  constructor() {
+    this.purchaseRequestService.loadRequests();
+  }
+
+  /**
+   * Обработчик смены фильтра по статусу.
+   * @param status Статус согласования или null.
+   */
+  protected onFilter(status: PurchaseRequestStatus | null): void {
+    this.status.set(status);
+    this.purchaseRequestService.loadRequests(status);
+  }
+
+  /**
+   * Обработчик ввода строки поиска.
+   * @param event Событие ввода.
+   */
+  protected onSearch(event: Event): void {
+    this.search.set((event.target as HTMLInputElement).value);
+  }
+
+  /** Обработчик перезагрузки списка. */
+  protected onReload(): void {
+    this.purchaseRequestService.loadRequests(this.status());
+  }
+}

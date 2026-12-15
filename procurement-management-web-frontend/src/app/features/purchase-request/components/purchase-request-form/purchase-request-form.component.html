@@ -1,0 +1,73 @@
+<form class="purchase-request-form card" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+  <h2 class="purchase-request-form__title">Позиции заявки</h2>
+  <p class="purchase-request-form__hint">
+    Цена фиксируется из каталога на момент создания заявки.
+  </p>
+
+  @if (error(); as message) {
+    <div class="alert alert--danger" role="alert">{{ message }}</div>
+  }
+  @if (form.hasError('duplicateProducts')) {
+    <div class="alert alert--danger" role="alert">Один товар не может встречаться в заявке более одного раза.</div>
+  }
+  @if (items.length === 0) {
+    <div class="alert alert--danger" role="alert">Заявка должна содержать хотя бы одну позицию.</div>
+  }
+
+  <div class="purchase-request-form__items" formArrayName="items">
+    @for (item of items.controls; track item; let index = $index) {
+      <div class="purchase-request-form__item" [formGroup]="item">
+        <label class="field purchase-request-form__product">
+          <span class="field__label">Товар</span>
+          <select class="field__control" formControlName="productId" (change)="onProductChange(index)">
+            <option [ngValue]="null" disabled>Выберите товар</option>
+            @for (product of availableProducts(index); track product.id) {
+              <option [ngValue]="product.id">{{ product.name }} · {{ product.code }}</option>
+            }
+          </select>
+          @if (item.controls.productId.invalid && item.controls.productId.touched) {
+            <span class="field__error">Товар обязателен.</span>
+          }
+        </label>
+
+        <label class="field purchase-request-form__quantity">
+          <span class="field__label">Количество</span>
+          <input class="field__control" type="number" min="1" max="100" step="1" formControlName="quantity" />
+          @if (item.controls.quantity.invalid && item.controls.quantity.touched) {
+            <span class="field__error">Не меньше 1 и не больше 100.</span>
+          }
+        </label>
+
+        <div class="field purchase-request-form__price">
+          <span class="field__label">Цена каталога</span>
+          <output class="purchase-request-form__price-value">
+            {{ item.controls.productUnitPrice.value | currency: 'RUB' : 'symbol' : '1.0-2' }}
+          </output>
+        </div>
+
+        <button
+          class="btn btn--ghost purchase-request-form__remove"
+          type="button"
+          (click)="onRemoveItem(index)"
+          [disabled]="items.length === 1"
+        >
+          Убрать
+        </button>
+      </div>
+    }
+  </div>
+
+  <div class="purchase-request-form__summary">
+    <button class="btn btn--ghost" type="button" (click)="onAddItem()">Добавить позицию</button>
+    <strong class="purchase-request-form__total">
+      Итого: {{ totalAmount() | currency: 'RUB' : 'symbol' : '1.0-2' }}
+    </strong>
+  </div>
+
+  <div class="purchase-request-form__actions">
+    <button class="btn btn--accent" type="submit" [disabled]="loading() || items.length === 0">
+      {{ loading() ? 'Отправляем…' : 'Создать заявку' }}
+    </button>
+    <button class="btn btn--ghost" type="button" (click)="onCancel()">Отмена</button>
+  </div>
+</form>

@@ -1,0 +1,26 @@
+<div class="purchase-request-items-table card">
+  <table class="table">
+    <thead class="table__head">
+      <tr>
+        <th>Код</th>
+        <th>Товар</th>
+        <th>Количество</th>
+        <th>Цена на момент заявки</th>
+        <th>Стоимость</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of items(); track item.id) {
+        <tr class="table__row">
+          <td class="purchase-request-items-table__code">{{ item.productCode }}</td>
+          <td>{{ item.productName }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>{{ item.productUnitPrice | currency: 'RUB' : 'symbol' : '1.0-2' }}</td>
+          <td class="purchase-request-items-table__total">
+            {{ item.totalPrice | currency: 'RUB' : 'symbol' : '1.0-2' }}
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

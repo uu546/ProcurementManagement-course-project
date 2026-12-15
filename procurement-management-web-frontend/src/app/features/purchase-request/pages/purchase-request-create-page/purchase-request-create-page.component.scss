@@ -1,0 +1,31 @@
+.purchase-request-create-page {
+  padding-block: 32px 48px;
+}
+
+.purchase-request-create-page .container {
+  display: grid;
+  row-gap: 20px;
+}
+
+.purchase-request-create-page__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.purchase-request-create-page__title {
+  font-size: 30px;
+  font-weight: 900;
+}
+
+.purchase-request-create-page__lead {
+  margin-top: 6px;
+  color: var(--text-muted);
+  max-width: 640px;
+}
+
+.purchase-request-create-page__reload {
+  margin-top: 10px;
+}

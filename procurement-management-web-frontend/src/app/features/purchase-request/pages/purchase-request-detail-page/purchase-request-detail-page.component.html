@@ -1,0 +1,91 @@
+<section class="purchase-request-detail-page">
+  <div class="container">
+    <header class="purchase-request-detail-page__head rise">
+      <div>
+        <h1 class="purchase-request-detail-page__title">
+          Заявка №{{ purchaseRequestId() }}
+          @if (request(); as request) {
+            <app-purchase-status-badge [status]="request.status" />
+          }
+        </h1>
+        <p class="purchase-request-detail-page__lead">
+          Цены позиций зафиксированы на момент создания и не меняются при изменении каталога.
+        </p>
+      </div>
+      <div class="purchase-request-detail-page__head-actions">
+        <button class="btn btn--ghost" type="button" (click)="onReload()">Обновить</button>
+        <a class="btn btn--ghost" routerLink="/purchase-request">К списку</a>
+      </div>
+    </header>
+
+    @if (error(); as message) {
+      <div class="alert alert--danger" role="alert">{{ message }}</div>
+    }
+
+    @if (loading()) {
+      <p class="purchase-request-detail-page__hint">Загрузка заявки…</p>
+    }
+
+    @if (request(); as request) {
+      <div class="purchase-request-detail-page__grid">
+        <article class="card purchase-request-detail-page__card rise rise--1">
+          <span class="purchase-request-detail-page__label">Создатель</span>
+          <strong class="purchase-request-detail-page__value">{{ request.creatorFullName }}</strong>
+          <span class="purchase-request-detail-page__meta">
+            {{ isAuthor() ? 'Это ваша заявка' : 'Сотрудник отдела' }} · Id {{ request.createdBy }}
+          </span>
+        </article>
+
+        <article class="card purchase-request-detail-page__card rise rise--2">
+          <span class="purchase-request-detail-page__label">Отдел</span>
+          <strong class="purchase-request-detail-page__value">
+            {{ request.departmentName ?? 'Id ' + request.creatorDepartmentId }}
+          </strong>
+          <span class="purchase-request-detail-page__meta">Маршрут согласования определён автоматически</span>
+        </article>
+
+        <article class="card purchase-request-detail-page__card rise rise--3">
+          <span class="purchase-request-detail-page__label">Создана</span>
+          <strong class="purchase-request-detail-page__value">
+            {{ request.createdAt | date: 'dd.MM.yyyy HH:mm' }}
+          </strong>
+          <span class="purchase-request-detail-page__meta">Статус при создании: ожидает согласования</span>
+        </article>
+
+        <article class="card purchase-request-detail-page__card rise rise--3">
+          <span class="purchase-request-detail-page__label">Сумма</span>
+          <strong class="purchase-request-detail-page__value purchase-request-detail-page__value--amount">
+            {{ request.totalAmount | currency: 'RUB' : 'symbol' : '1.0-2' }}
+          </strong>
+          <span class="purchase-request-detail-page__meta">Позиций: {{ request.items.length }}</span>
+        </article>
+      </div>
+
+      <app-purchase-request-items-table [items]="request.items" />
+
+      @if (request.status === 'PendingApproval') {
+        <div class="alert alert--info" role="status">
+          Заявка ожидает решения менеджера отдела. Повторное решение невозможно: первое решение окончательно.
+        </div>
+      } @else {
+        <article class="card purchase-request-detail-page__decision rise">
+          <h2 class="purchase-request-detail-page__decision-title">Решение менеджера</h2>
+          <dl class="purchase-request-detail-page__decision-list">
+            <div class="purchase-request-detail-page__decision-row">
+              <dt>Менеджер</dt>
+              <dd>Id {{ request.decidedBy }}</dd>
+            </div>
+            <div class="purchase-request-detail-page__decision-row">
+              <dt>Дата решения</dt>
+              <dd>{{ request.decidedAt | date: 'dd.MM.yyyy HH:mm' }}</dd>
+            </div>
+            <div class="purchase-request-detail-page__decision-row">
+              <dt>Комментарий</dt>
+              <dd>{{ request.decisionComment ?? 'Согласована без комментария' }}</dd>
+            </div>
+          </dl>
+        </article>
+      }
+    }
+  </div>
+</section>

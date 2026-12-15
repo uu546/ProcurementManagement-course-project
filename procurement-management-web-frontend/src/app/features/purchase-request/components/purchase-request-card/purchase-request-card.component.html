@@ -1,0 +1,38 @@
+<article class="purchase-request-card card">
+  <div class="purchase-request-card__head">
+    <a class="purchase-request-card__number" [routerLink]="['/purchase-request', request().id]">
+      Заявка №{{ request().id }}
+    </a>
+    <app-purchase-status-badge [status]="request().status" />
+  </div>
+
+  <dl class="purchase-request-card__meta">
+    <div class="purchase-request-card__meta-row">
+      <dt>Создатель</dt>
+      <dd>{{ request().creatorFullName }}</dd>
+    </div>
+    <div class="purchase-request-card__meta-row">
+      <dt>Отдел</dt>
+      <dd>{{ request().departmentName ?? 'Id ' + request().creatorDepartmentId }}</dd>
+    </div>
+    <div class="purchase-request-card__meta-row">
+      <dt>Создана</dt>
+      <dd>{{ request().createdAt | date: 'dd.MM.yyyy HH:mm' }}</dd>
+    </div>
+    <div class="purchase-request-card__meta-row">
+      <dt>Позиций</dt>
+      <dd>{{ itemsCount() }}</dd>
+    </div>
+  </dl>
+
+  @if (request().status === 'Rejected' && request().decisionComment) {
+    <p class="purchase-request-card__comment">Причина отклонения: {{ request().decisionComment }}</p>
+  }
+
+  <div class="purchase-request-card__foot">
+    <strong class="purchase-request-card__total">{{
+      request().totalAmount | currency: 'RUB' : 'symbol' : '1.0-2'
+    }}</strong>
+    <a class="btn btn--ghost" [routerLink]="['/purchase-request', request().id]">Открыть</a>
+  </div>
+</article>

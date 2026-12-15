@@ -1,0 +1,77 @@
+<section class="purchase-request-list-page">
+  <div class="container">
+    <header class="purchase-request-list-page__head rise">
+      <div>
+        <h1 class="purchase-request-list-page__title">Заявки отдела</h1>
+        <p class="purchase-request-list-page__lead">
+          Видны все заявки вашего отдела. Новая заявка сразу уходит менеджеру отдела на согласование.
+        </p>
+      </div>
+      @if (canCreate()) {
+        <a class="btn btn--accent" routerLink="/purchase-request/new">Создать заявку</a>
+      }
+    </header>
+
+    <div class="purchase-request-list-page__toolbar rise rise--1">
+      <div class="purchase-request-list-page__filters" role="group" aria-label="Фильтр по статусу">
+        <button
+          class="btn btn--ghost"
+          type="button"
+          [class.purchase-request-list-page__filter--active]="status() === null"
+          (click)="onFilter(null)"
+        >
+          Все
+        </button>
+        <button
+          class="btn btn--ghost"
+          type="button"
+          [class.purchase-request-list-page__filter--active]="status() === 'PendingApproval'"
+          (click)="onFilter('PendingApproval')"
+        >
+          Ожидают
+        </button>
+        <button
+          class="btn btn--ghost"
+          type="button"
+          [class.purchase-request-list-page__filter--active]="status() === 'Approved'"
+          (click)="onFilter('Approved')"
+        >
+          Согласованы
+        </button>
+        <button
+          class="btn btn--ghost"
+          type="button"
+          [class.purchase-request-list-page__filter--active]="status() === 'Rejected'"
+          (click)="onFilter('Rejected')"
+        >
+          Отклонены
+        </button>
+      </div>
+
+      <label class="field purchase-request-list-page__search">
+        <span class="field__label">Поиск по номеру или создателю</span>
+        <input class="field__control" type="search" [value]="search()" (input)="onSearch($event)" />
+      </label>
+
+      <button class="btn btn--ghost purchase-request-list-page__reload" type="button" (click)="onReload()">
+        Обновить
+      </button>
+    </div>
+
+    @if (error(); as message) {
+      <div class="alert alert--danger" role="alert">{{ message }}</div>
+    }
+
+    @if (loading()) {
+      <p class="purchase-request-list-page__hint">Загрузка заявок…</p>
+    } @else if (filtered().length === 0) {
+      <p class="purchase-request-list-page__hint">Заявок не найдено. Измените фильтр или создайте новую заявку.</p>
+    }
+
+    <div class="purchase-request-list-page__grid">
+      @for (request of filtered(); track request.id) {
+        <app-purchase-request-card [request]="request" />
+      }
+    </div>
+  </div>
+</section>
