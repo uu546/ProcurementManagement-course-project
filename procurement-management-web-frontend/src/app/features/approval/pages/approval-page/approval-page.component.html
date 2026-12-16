@@ -49,9 +49,9 @@
     @if (notice(); as message) {
       <div class="alert alert--info rise" role="status">{{ message }}</div>
     }
-    @if (decisionError(); as message) {
+    <!-- @if (decisionError(); as message) {
       <div class="alert alert--danger rise" role="alert">{{ message }}</div>
-    }
+    } -->
     @if (listError(); as message) {
       <div class="alert alert--danger" role="alert">{{ message }}</div>
     }
@@ -73,6 +73,7 @@
           <app-approval-card
             [request]="request"
             [deciding]="decidingId() === request.id"
+            [decisionInProgress]="decisionInProgress()"
             [canDecide]="isQueue()"
             (approve)="onApprove($event)"
             (reject)="onRejectStart($event)"
@@ -80,7 +81,7 @@
           @if (rejectingId() === request.id) {
             <app-reject-form
               [purchaseRequestId]="request.id"
-              [loading]="decidingId() === request.id"
+              [loading]="decisionInProgress()"
               [error]="decisionError()"
               (submitted)="onRejectSubmit($event)"
               (cancelled)="onRejectCancel()"

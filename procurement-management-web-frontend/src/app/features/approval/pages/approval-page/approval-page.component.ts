@@ -35,6 +35,9 @@ export class ApprovalPageComponent {
   /** Id заявки, для которой отправляется решение. */
   protected readonly decidingId = toSignal(this.approvalService.deciding$, { initialValue: null });
 
+  /** Признак отправки решения по любой заявке. */
+  protected readonly decisionInProgress = computed(() => this.decidingId() !== null);
+
   /** Ошибка отправки решения. */
   protected readonly decisionError = toSignal(this.approvalService.error$, { initialValue: null });
 
@@ -65,6 +68,7 @@ export class ApprovalPageComponent {
   });
 
   constructor() {
+    this.approvalService.clearFeedback();
     // При открытии страницы показываем заявки, ожидающие решения менеджера.
     this.purchaseRequestService.loadRequests('PendingApproval');
   }
@@ -98,6 +102,8 @@ export class ApprovalPageComponent {
    * @param request Заявка для согласования.
    */
   protected onApprove(request: PurchaseRequestOutput): void {
+    if (this.decisionInProgress()) return;
+
     this.rejectingId.set(null);
     this.approvalService.approvePurchaseRequest(request.id).subscribe({
       next: () => this.purchaseRequestService.loadRequests(this.status()),
@@ -110,6 +116,8 @@ export class ApprovalPageComponent {
    * @param request Заявка для отклонения.
    */
   protected onRejectStart(request: PurchaseRequestOutput): void {
+    if (this.decisionInProgress()) return;
+
     this.approvalService.clearFeedback();
     this.rejectingId.set(request.id);
   }
@@ -125,6 +133,8 @@ export class ApprovalPageComponent {
    * @param value Значения формы отказа.
    */
   protected onRejectSubmit(value: RejectFormValue): void {
+    if (this.decisionInProgress()) return;
+
     const purchaseRequestId = this.rejectingId();
     if (purchaseRequestId === null) return;
 

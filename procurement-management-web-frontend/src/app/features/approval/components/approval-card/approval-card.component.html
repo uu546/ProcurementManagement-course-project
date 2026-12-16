@@ -39,10 +39,17 @@
 
   @if (canDecide()) {
     <div class="approval-card__actions">
-      <button class="btn btn--teal" type="button" [disabled]="deciding()" (click)="onApprove()">
+      <button class="btn btn--teal" type="button" [disabled]="decisionInProgress()" (click)="onApprove()">
         {{ deciding() ? 'Обработка…' : 'Согласовать' }}
       </button>
-      <button class="btn btn--danger" type="button" [disabled]="deciding()" (click)="onReject()">Отклонить</button>
+      <button
+        class="btn btn--danger"
+        type="button"
+        [disabled]="decisionInProgress()"
+        (click)="onReject()"
+      >
+        Отклонить
+      </button>
     </div>
   }
 </article>

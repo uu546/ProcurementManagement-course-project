@@ -7,6 +7,7 @@ import { AuthService } from '../../../../core/auth/auth.service';
 import { DepartmentLookup } from '../../../../core/auth/department-lookup';
 import { SignUpFormComponent } from '../../components/sign-up-form/sign-up-form.component';
 import { SignUpFormValue } from '../../models/sign-up-form-value';
+import { catchError, EMPTY, switchMap, throwError } from 'rxjs';
 
 /** Страница регистрации сотрудника. */
 @Component({
@@ -49,19 +50,15 @@ export class SignUpPageComponent {
     this.loading.set(true);
     this.error.set(null);
 
-    this.auth.signUp(value).subscribe({
-      next: () =>
-        this.auth.signIn({ email: value.email, password: value.password }).subscribe({
-          next: () => void this.router.navigate(['/overview']),
-          error: (err: ApiError) => {
-            this.error.set(err.message);
-            this.loading.set(false);
-          },
-        }),
-      error: (err: ApiError) => {
-        this.error.set(err.message);
-        this.loading.set(false);
-      },
-    });
+    this.auth
+      .signUp(value)
+      .pipe(switchMap(() => this.auth.signIn({ email: value.email, password: value.password })))
+      .subscribe({
+        next: () => this.router.navigate(['/overview']),
+        error: (err: ApiError) => {
+          this.error.set(err.message);
+          this.loading.set(false);
+        },
+      });
   }
 }

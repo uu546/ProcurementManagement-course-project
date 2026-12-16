@@ -1,7 +1,23 @@
 import { Component, computed, input, output } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  AbstractControl,
+  FormControl,
+  FormGroup,
+  ReactiveFormsModule,
+  ValidationErrors,
+  Validators,
+} from '@angular/forms';
 import { RejectFormValue } from '../../models/reject-form-value';
+
+/**
+ * Валидатор запрещает комментарий из одних пробелов.
+ * @param control Контрол комментария.
+ * @returns Ошибка required или null.
+ */
+function notBlankValidator(control: AbstractControl): ValidationErrors | null {
+  return typeof control.value === 'string' && control.value.trim().length > 0 ? null : { required: true };
+}
 
 /** Форма ввода обязательного комментария для отклонения заявки. */
 @Component({
@@ -30,7 +46,7 @@ export class RejectFormComponent {
   readonly form = new FormGroup({
     comment: new FormControl('', {
       nonNullable: true,
-      validators: [Validators.required, Validators.maxLength(500)],
+      validators: [notBlankValidator, Validators.maxLength(500)],
     }),
   });
 

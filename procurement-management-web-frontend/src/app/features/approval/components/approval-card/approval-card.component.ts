@@ -19,6 +19,9 @@ export class ApprovalCardComponent {
   /** Признак отправки решения для этой заявки. */
   readonly deciding = input(false);
 
+  /** Признак отправки решения по любой заявке в очереди. */
+  readonly decisionInProgress = input(false);
+
   /** Признак доступности действий согласования. */
   readonly canDecide = input(false);
 
