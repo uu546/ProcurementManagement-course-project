@@ -1,0 +1,54 @@
+.forecast-history-table {
+  display: grid;
+  row-gap: 12px;
+}
+.forecast-history-table__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.forecast-history-table__title {
+  font-size: 20px;
+  font-weight: 800;
+}
+.forecast-history-table__stats {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.forecast-history-table__stat {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--teal-soft);
+  color: var(--teal);
+  font: 700 12px/1 var(--font);
+}
+.forecast-history-table__wrap {
+  overflow-x: auto;
+}
+
+.table,
+.table__head th {
+  text-align: center;
+}
+
+.forecast-history-table__row--recent td {
+  background: rgb(224 122 0 / 0.08);
+}
+.forecast-history-table__quantity {
+  display: grid;
+  grid-template-columns: 1fr 48px;
+  align-items: center;
+  gap: 12px;
+}
+.forecast-history-table__bar {
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--teal), var(--amber));
+}
+.forecast-history-table__value {
+  font-weight: 700;
+  text-align: right;
+}

@@ -1,17 +1,14 @@
 <section class="overview">
   <div class="container">
     <header class="overview__head rise">
-      <h1 class="overview__title">Панель сессии</h1>
-      <p class="overview__lead">
-        Данные ниже читаются из claims access-токена — отдел всегда берётся из токена, не из запроса.
-      </p>
+      <h1 class="overview__title">Информация о пользователе</h1>
     </header>
 
-    @if (notice(); as message) {
-      <div class="alert alert--info rise" role="status">{{ message }}</div>
+    @if (notice()) {
+      <div class="alert alert--info rise" role="status">{{ notice() }}</div>
     }
-    @if (error(); as message) {
-      <div class="alert alert--danger rise" role="alert">{{ message }}</div>
+    @if (error()) {
+      <div class="alert alert--danger rise" role="alert">{{ error() }}</div>
     }
 
     @if (session(); as session) {
@@ -24,8 +21,8 @@
 
         <article class="card overview__card rise rise--2">
           <span class="overview__label">Отдел</span>
-          <strong class="overview__value">Id {{ session.departmentId }}</strong>
-          <span class="overview__meta">Граница видимости заявок и прогнозов</span>
+          <strong class="overview__value">{{ session.departmentName }}</strong>
+          <span class="overview__meta">Id {{ session.departmentId }}</span>
         </article>
 
         <article class="card overview__card rise rise--3">
@@ -33,20 +30,20 @@
           <strong class="overview__value">{{ roleLabel() }}</strong>
           <span class="overview__meta">{{ session.roles.join(', ') }}</span>
         </article>
-
-        <article class="card overview__card rise rise--3">
+        <!-- 
+        <article class="card overview__card rise rise--4">
           <span class="overview__label">Access-токен</span>
           <strong class="overview__value">{{ expiresInMinutes() }} мин</strong>
           <span class="overview__meta">до истечения; 401 обновляется интерцептором</span>
-        </article>
+        </article> -->
       </div>
 
-      <div class="overview__actions rise rise--3">
+      <!-- <div class="overview__actions rise rise--3">
         <button class="btn btn--teal" type="button" [disabled]="refreshing()" (click)="onRefreshTokens()">
           {{ refreshing() ? 'Обновляем…' : 'Обновить токены вручную' }}
         </button>
         <button class="btn btn--ghost" type="button" (click)="onLogout()">Выйти из аккаунта</button>
-      </div>
+      </div> -->
     }
   </div>
 </section>

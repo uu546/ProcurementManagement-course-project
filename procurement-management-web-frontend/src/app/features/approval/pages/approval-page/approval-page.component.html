@@ -13,15 +13,30 @@
 
     <div class="approval-page__toolbar rise rise--1">
       <div class="approval-page__tabs" role="group" aria-label="Статус заявок">
-        <button class="btn btn--ghost" type="button"
+        <button
+          class="btn btn--ghost"
+          type="button"
           [class.approval-page__tab--active]="status() === 'PendingApproval'"
-          (click)="onTab('PendingApproval')">Очередь</button>
-        <button class="btn btn--ghost" type="button"
+          (click)="onTab('PendingApproval')"
+        >
+          Очередь
+        </button>
+        <button
+          class="btn btn--ghost"
+          type="button"
           [class.approval-page__tab--active]="status() === 'Approved'"
-          (click)="onTab('Approved')">Согласованные</button>
-        <button class="btn btn--ghost" type="button"
+          (click)="onTab('Approved')"
+        >
+          Согласованные
+        </button>
+        <button
+          class="btn btn--ghost"
+          type="button"
           [class.approval-page__tab--active]="status() === 'Rejected'"
-          (click)="onTab('Rejected')">Отклонённые</button>
+          (click)="onTab('Rejected')"
+        >
+          Отклонённые
+        </button>
       </div>
 
       <label class="field approval-page__search">
@@ -44,8 +59,11 @@
       <p class="approval-page__hint">Загрузка заявок…</p>
     } @else if (filtered().length === 0) {
       <p class="approval-page__hint">
-        @if (isQueue()) { Очередь пуста: все заявки отдела рассмотрены. }
-        @else { Заявок с этим статусом пока нет. }
+        @if (isQueue()) {
+          Очередь пуста: все заявки отдела рассмотрены.
+        } @else {
+          Заявок с этим статусом пока нет.
+        }
       </p>
     }
 

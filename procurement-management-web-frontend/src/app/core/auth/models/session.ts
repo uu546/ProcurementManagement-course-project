@@ -18,6 +18,8 @@ export interface Session {
   /** FK на отдел пользователя. */
   departmentId: number;
 
+  departmentName: string;
+
   /** Роли пользователя. */
   roles: string[];
 

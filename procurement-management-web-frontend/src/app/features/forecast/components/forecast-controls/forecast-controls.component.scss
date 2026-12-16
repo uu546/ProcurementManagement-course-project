@@ -1,0 +1,14 @@
+.forecast-controls {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr auto;
+  align-items: start;
+  gap: 16px;
+  padding: 20px;
+  border-left: 4px solid var(--teal);
+}
+.forecast-controls__hint { font-size: 12px; color: var(--text-muted); }
+.forecast-controls__submit { margin-top: 22px; }
+@media (max-width: 760px) {
+  .forecast-controls { grid-template-columns: 1fr; }
+  .forecast-controls__submit { margin-top: 0; }
+}

@@ -1,0 +1,57 @@
+<section class="model-quality-panel card">
+  <header class="model-quality-panel__head">
+    <div>
+      <h2 class="model-quality-panel__title">Качество модели</h2>
+      <p class="model-quality-panel__lead">Обучение на истории без последних точек, прогноз хвоста и сравнение с фактом.</p>
+    </div>
+    <button class="btn btn--teal" type="button" [disabled]="loading()" (click)="onRun()">
+      {{ loading() ? 'Оцениваем…' : 'Оценить качество' }}
+    </button>
+  </header>
+  @if (error(); as message) {
+    <div class="alert alert--danger" role="alert">{{ message }}</div>
+  }
+  @if (backtest(); as backtest) {
+    <div class="model-quality-panel__metrics">
+      <div class="model-quality-panel__metric">
+        <span class="model-quality-panel__metric-label">MAE</span>
+        <strong class="model-quality-panel__metric-value">{{ backtest.aggregateMae | number: '1.0-3' }}</strong>
+      </div>
+      <div class="model-quality-panel__metric">
+        <span class="model-quality-panel__metric-label">RMSE</span>
+        <strong class="model-quality-panel__metric-value">{{ backtest.aggregateRmse | number: '1.0-3' }}</strong>
+      </div>
+      <div class="model-quality-panel__metric">
+        <span class="model-quality-panel__metric-label">MAPE</span>
+        <strong class="model-quality-panel__metric-value">{{ backtest.aggregateMapePercent | number: '1.0-2' }} %</strong>
+      </div>
+      <div class="model-quality-panel__metric">
+        <span class="model-quality-panel__metric-label">Рядов оценено</span>
+        <strong class="model-quality-panel__metric-value">{{ backtest.evaluatedSeries }}</strong>
+      </div>
+    </div>
+    <p class="model-quality-panel__config">
+      Окно SSA: {{ backtest.windowSize }} · буфер ряда: {{ backtest.seriesLength }} · holdout: {{ backtest.holdout }} ·
+      пропущено рядов: {{ backtest.skippedSeries }}
+    </p>
+    <div class="model-quality-panel__wrap">
+      <table class="table">
+        <thead class="table__head">
+          <tr><th>Отдел</th><th>Товар</th><th>Обучающих точек</th><th>MAE</th><th>RMSE</th><th>MAPE, %</th></tr>
+        </thead>
+        <tbody>
+          @for (series of backtest.series; track series.departmentCode + series.productCode) {
+            <tr class="table__row">
+              <td>{{ series.departmentCode }}</td>
+              <td class="model-quality-panel__code">{{ series.productCode }}</td>
+              <td>{{ series.trainObservations }}</td>
+              <td>{{ series.mae | number: '1.0-3' }}</td>
+              <td>{{ series.rmse | number: '1.0-3' }}</td>
+              <td>{{ series.mapePercent | number: '1.0-2' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

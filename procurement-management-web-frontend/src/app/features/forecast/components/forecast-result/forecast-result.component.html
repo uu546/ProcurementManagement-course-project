@@ -1,0 +1,32 @@
+<article class="forecast-result">
+  <div class="forecast-result__main">
+    <span class="forecast-result__kicker">Прогноз на {{ periodLabel() }}</span>
+    <strong class="forecast-result__quantity">{{ forecast().forecastQuantity }} шт.</strong>
+    <!-- <span class="forecast-result__caption">Прогнозируемое количество закупок · модель SSA (ML.NET)</span> -->
+  </div>
+  <dl class="forecast-result__meta">
+    <div class="forecast-result__meta-row">
+      <dt>Подразделение</dt>
+      <dd>{{ forecast().departmentName }} · {{ forecast().departmentCode }}</dd>
+    </div>
+    <div class="forecast-result__meta-row">
+      <dt>Товар</dt>
+      <dd>{{ forecast().productName }}</dd>
+    </div>
+    <div class="forecast-result__meta-row">
+      <dt>Код товара</dt>
+      <dd class="forecast-result__code">{{ forecast().productCode }}</dd>
+    </div>
+    <div class="forecast-result__meta-row">
+      <dt>Текущая цена</dt>
+      <dd>{{ forecast().currentPrice | currency: 'RUB' : 'symbol' : '1.0-2' }}</dd>
+    </div>
+    <div class="forecast-result__meta-row forecast-result__meta-row--total">
+      <dt>Ориентировочная стоимость</dt>
+      <dd>{{ forecast().estimatedCost | currency: 'RUB' : 'symbol' : '1.0-2' }}</dd>
+    </div>
+  </dl>
+  <!-- <p class="forecast-result__note">
+    Стоимость — расчётная величина: прогнозное количество × текущая цена каталога. Цена моделью не прогнозируется.
+  </p> -->
+</article>

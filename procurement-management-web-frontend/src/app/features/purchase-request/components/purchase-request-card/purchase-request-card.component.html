@@ -19,6 +19,17 @@
       <dt>Создана</dt>
       <dd>{{ request().createdAt | date: 'dd.MM.yyyy HH:mm' }}</dd>
     </div>
+    @if (request().status !== 'PendingApproval') {
+      <div class="purchase-request-card__meta-row">
+        <dt>Дата решения</dt>
+        <dd>{{ request().decidedAt | date: 'dd.MM.yyyy HH:mm' }}</dd>
+      </div>
+
+      <div class="purchase-request-card__meta-row">
+        <dt>Менеджер</dt>
+        <dd>{{ request().decidedFullName }}</dd>
+      </div>
+    }
     <div class="purchase-request-card__meta-row">
       <dt>Позиций</dt>
       <dd>{{ itemsCount() }}</dd>

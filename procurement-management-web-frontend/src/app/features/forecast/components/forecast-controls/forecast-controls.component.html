@@ -1,0 +1,22 @@
+<form class="forecast-controls card" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+  <label class="field forecast-controls__department">
+    <span class="field__label">Подразделение</span>
+    <input class="field__control" type="text" [value]="departmentName()" disabled readonly />
+    <!-- <span class="forecast-controls__hint">Отдел берётся из токена и не меняется вручную.</span> -->
+  </label>
+  <label class="field forecast-controls__product">
+    <span class="field__label">Товар</span>
+    <select class="field__control" formControlName="productId" (change)="onProductChange()">
+      <option [ngValue]="null" disabled>Выберите товар</option>
+      @for (product of products(); track product.id) {
+        <option [ngValue]="product.id">{{ product.name }} · {{ product.code }}</option>
+      }
+    </select>
+    @if (form.controls.productId.invalid && form.controls.productId.touched) {
+      <span class="field__error">Выберите товар для прогноза.</span>
+    }
+  </label>
+  <button class="btn btn--accent forecast-controls__submit" type="submit" [disabled]="loading()">
+    {{ loading() ? 'Считаем…' : 'Пересчитать прогноз' }}
+  </button>
+</form>

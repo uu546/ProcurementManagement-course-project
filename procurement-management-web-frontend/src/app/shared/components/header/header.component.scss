@@ -12,6 +12,7 @@
 
 .app-header .container {
   display: flex;
+  justify-content: space-between;
   align-items: center;
   column-gap: 30px;
 }
@@ -60,8 +61,7 @@
 .app-header__user {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-left: auto;
+  column-gap: 10px;
 }
 .app-header__name {
   color: var(--text-invert);

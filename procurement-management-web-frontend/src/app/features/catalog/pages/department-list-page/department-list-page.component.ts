@@ -7,6 +7,7 @@ import { DepartmentTableComponent } from '../../components/department-table/depa
 import { DepartmentFormValue } from '../../models/department-form-value';
 import { DepartmentOutput } from '../../models/department-output';
 import { DepartmentService } from '../../services/department.service';
+import { timer } from 'rxjs';
 
 /** Страница справочника подразделений: список и CRUD менеджера. */
 @Component({
@@ -117,6 +118,7 @@ export class DepartmentListPageComponent {
     }
 
     this.actionError.set(null);
+this.formOpen.set(false);
 
     this.departmentService.deleteDepartment(department.id).subscribe({
       error: (err: ApiError) => this.actionError.set(err.message),

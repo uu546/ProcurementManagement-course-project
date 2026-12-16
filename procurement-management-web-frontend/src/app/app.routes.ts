@@ -67,6 +67,12 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/approval/pages/approval-page/approval-page.component').then((m) => m.ApprovalPageComponent),
   },
+  {
+    path: 'forecast',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/forecast/pages/forecast-page/forecast-page.component').then((m) => m.ForecastPageComponent),
+  },
   { path: '', pathMatch: 'full', redirectTo: 'overview' },
   { path: '**', redirectTo: 'overview' },
 ];

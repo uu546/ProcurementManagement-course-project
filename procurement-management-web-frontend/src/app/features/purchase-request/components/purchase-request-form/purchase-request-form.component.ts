@@ -25,6 +25,21 @@ function uniqueProductsValidator(control: AbstractControl): ValidationErrors | n
 
   return new Set(ids).size === ids.length ? null : { duplicateProducts: true };
 }
+function maxTotalAmountValidator(control: AbstractControl): ValidationErrors | null {
+  const form = control as FormGroup;
+  const items = form.get('items') as FormArray | null;
+
+  if (!items) return null;
+
+  const sum = items.controls.reduce(
+    (acc, item) => acc + (item.get('quantity')?.value ?? 0) * (item.get('productUnitPrice')?.value ?? 0),
+    0,
+  );
+
+  const maxAmount = 100_000_000;
+
+  return sum > maxAmount ? { maxTotalAmount: { max: maxAmount, actual: sum } } : null;
+}
 
 /** Форма создания заявки: позиции, количество и снапшот цены из каталога. */
 @Component({
@@ -53,7 +68,10 @@ export class PurchaseRequestFormComponent {
   readonly items = new FormArray<PurchaseRequestItemForm>([]);
 
   /** Группа контролов формы заявки. */
-  readonly form = new FormGroup({ items: this.items }, { validators: uniqueProductsValidator });
+  readonly form = new FormGroup(
+    { items: this.items },
+    { validators: [uniqueProductsValidator, maxTotalAmountValidator] },
+  );
 
   /** Снимок значений формы для пересчёта итога. */
   private readonly formValue = toSignal(this.form.valueChanges, { initialValue: null });
@@ -62,10 +80,12 @@ export class PurchaseRequestFormComponent {
   protected readonly totalAmount = computed(() => {
     this.formValue();
 
-    return this.items.controls.reduce(
+    const sum = this.items.controls.reduce(
       (sum, item) => sum + item.controls.quantity.value * item.controls.productUnitPrice.value,
       0,
     );
+
+    return sum;
   });
 
   constructor() {
@@ -104,7 +124,10 @@ export class PurchaseRequestFormComponent {
     this.items.push(
       new FormGroup({
         productId: new FormControl<number | null>(null, { validators: [Validators.required] }),
-        quantity: new FormControl(1, { nonNullable: true, validators: [Validators.required, Validators.min(1), Validators.max(100)] }),
+        quantity: new FormControl(1, {
+          nonNullable: true,
+          validators: [Validators.required, Validators.min(1), Validators.max(100)],
+        }),
         productUnitPrice: new FormControl(0, {
           nonNullable: true,
           validators: [Validators.required, Validators.min(0.01)],

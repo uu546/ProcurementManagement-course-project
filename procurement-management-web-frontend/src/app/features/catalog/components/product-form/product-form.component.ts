@@ -33,10 +33,12 @@ export class ProductFormComponent {
   readonly form = new FormGroup({
     code: new FormControl('', {
       nonNullable: true,
-      validators: [Validators.required, Validators.pattern(/^[A-Z0-9_-]{2,20}$/)],
+      validators: [Validators.required, Validators.pattern(/^[A-Za-z0-9_-]{2,20}$/)],
     }),
     name: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.maxLength(200)] }),
-    price: new FormControl<number | null>(null, { validators: [Validators.required, Validators.min(0.01)] }),
+    price: new FormControl<number | null>(null, {
+      validators: [Validators.required, Validators.min(0.01), Validators.max(10_000_000)],
+    }),
     imageUrl: new FormControl('', { nonNullable: true, validators: [Validators.maxLength(500)] }),
   });
 
@@ -63,6 +65,7 @@ export class ProductFormComponent {
   protected onSubmit(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
+      console.log(this.form);
       return;
     }
 

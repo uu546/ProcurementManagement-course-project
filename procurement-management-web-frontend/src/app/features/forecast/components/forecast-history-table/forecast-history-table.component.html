@@ -1,0 +1,39 @@
+<section class="forecast-history-table">
+  <header class="forecast-history-table__head">
+    <h2 class="forecast-history-table__title">Исторические данные</h2>
+    <div class="forecast-history-table__stats">
+      <span class="forecast-history-table__stat">Наблюдений: {{ observations() }}</span>
+      <span class="forecast-history-table__stat">Среднее: {{ average() }}</span>
+      <span class="forecast-history-table__stat">Мин: {{ minimum() }}</span>
+      <span class="forecast-history-table__stat">Макс: {{ maximum() }}</span>
+    </div>
+  </header>
+  <div class="forecast-history-table__wrap card">
+    <table class="table">
+      <thead class="table__head">
+        <tr>
+          <th>Месяц</th>
+          <th>Год</th>
+          <th>Количество</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows(); track row.month + row.year) {
+          <tr class="table__row">
+            <!-- <tr class="table__row" [class.forecast-history-table__row--recent]="row.recent"> -->
+            <td>{{ row.month }}</td>
+            <td>{{ row.year }}</td>
+            <!-- <td class="forecast-history-table__quantity">
+              <span class="forecast-history-table__bar" [style.width.%]="row.share"></span>
+              <span class="forecast-history-table__value">{{ row.quantity }}</span>
+            </td> -->
+
+            <td>
+              <span class="forecast-history-table__value">{{ row.quantity }}</span>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

@@ -1,8 +1,6 @@
 <form class="purchase-request-form card" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
   <h2 class="purchase-request-form__title">Позиции заявки</h2>
-  <p class="purchase-request-form__hint">
-    Цена фиксируется из каталога на момент создания заявки.
-  </p>
+  <p class="purchase-request-form__hint">Цена фиксируется из каталога на момент создания заявки.</p>
 
   @if (error(); as message) {
     <div class="alert alert--danger" role="alert">{{ message }}</div>
@@ -62,10 +60,14 @@
     <strong class="purchase-request-form__total">
       Итого: {{ totalAmount() | currency: 'RUB' : 'symbol' : '1.0-2' }}
     </strong>
+
+    @if (form.hasError('maxTotalAmount')) {
+      <span class="field__error" role="alert"> Общая сумма не может превышать 100 000 000 ₽ </span>
+    }
   </div>
 
   <div class="purchase-request-form__actions">
-    <button class="btn btn--accent" type="submit" [disabled]="loading() || items.length === 0">
+    <button class="btn btn--accent" type="submit" [disabled]="loading() || form.invalid || items.length === 0">
       {{ loading() ? 'Отправляем…' : 'Создать заявку' }}
     </button>
     <button class="btn btn--ghost" type="button" (click)="onCancel()">Отмена</button>

@@ -8,12 +8,13 @@
             <app-purchase-status-badge [status]="request.status" />
           }
         </h1>
-        <p class="purchase-request-detail-page__lead">
+        <!-- TODO: вернуть -->
+        <!-- <p class="purchase-request-detail-page__lead">
           Цены позиций зафиксированы на момент создания и не меняются при изменении каталога.
-        </p>
+        </p> -->
       </div>
       <div class="purchase-request-detail-page__head-actions">
-        <button class="btn btn--ghost" type="button" (click)="onReload()">Обновить</button>
+        <!-- <button class="btn btn--ghost" type="button" (click)="onReload()">Обновить</button> -->
         <a class="btn btn--ghost" routerLink="/purchase-request">К списку</a>
       </div>
     </header>
@@ -41,7 +42,7 @@
           <strong class="purchase-request-detail-page__value">
             {{ request.departmentName ?? 'Id ' + request.creatorDepartmentId }}
           </strong>
-          <span class="purchase-request-detail-page__meta">Маршрут согласования определён автоматически</span>
+          <!-- <span class="purchase-request-detail-page__meta">Маршрут согласования определён автоматически</span> -->
         </article>
 
         <article class="card purchase-request-detail-page__card rise rise--3">
@@ -49,7 +50,7 @@
           <strong class="purchase-request-detail-page__value">
             {{ request.createdAt | date: 'dd.MM.yyyy HH:mm' }}
           </strong>
-          <span class="purchase-request-detail-page__meta">Статус при создании: ожидает согласования</span>
+          <!-- <span class="purchase-request-detail-page__meta">Статус при создании: ожидает согласования</span> -->
         </article>
 
         <article class="card purchase-request-detail-page__card rise rise--3">
@@ -65,7 +66,8 @@
 
       @if (request.status === 'PendingApproval') {
         <div class="alert alert--info" role="status">
-          Заявка ожидает решения менеджера отдела. Повторное решение невозможно: первое решение окончательно.
+          Заявка ожидает решения менеджера отдела. 
+          <!-- Повторное решение невозможно: первое решение окончательно. -->
         </div>
       } @else {
         <article class="card purchase-request-detail-page__decision rise">
@@ -73,7 +75,7 @@
           <dl class="purchase-request-detail-page__decision-list">
             <div class="purchase-request-detail-page__decision-row">
               <dt>Менеджер</dt>
-              <dd>Id {{ request.decidedBy }}</dd>
+              <dd>{{request.decidedFullName}} : Id {{ request.decidedBy }}</dd>
             </div>
             <div class="purchase-request-detail-page__decision-row">
               <dt>Дата решения</dt>

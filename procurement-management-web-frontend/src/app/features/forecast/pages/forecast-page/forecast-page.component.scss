@@ -1,0 +1,25 @@
+.forecast-page {
+  padding-block: 32px 48px;
+}
+.forecast-page .container {
+  display: grid;
+  row-gap: 20px;
+}
+.forecast-page__title {
+  font-size: 30px;
+  font-weight: 900;
+}
+.forecast-page__lead {
+  margin-top: 6px;
+  max-width: 720px;
+  color: var(--text-muted);
+}
+.forecast-page__hint {
+  color: var(--text-muted);
+}
+.forecast-page__detail {
+  display: block;
+  margin-top: 8px;
+  font: 600 12px/1.4 var(--mono);
+  color: var(--text-muted);
+}

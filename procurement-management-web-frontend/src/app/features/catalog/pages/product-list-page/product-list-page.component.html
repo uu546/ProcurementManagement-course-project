@@ -3,7 +3,7 @@
     <header class="product-list-page__head rise">
       <div>
         <h1 class="product-list-page__title">Каталог товаров</h1>
-        <p class="product-list-page__lead">Цены каталога используются при создании заявки и в расчёте прогноза.</p>
+        <!-- <p class="product-list-page__lead">Цены каталога используются при создании заявки и в расчёте прогноза.</p> -->
       </div>
       @if (canManage()) {
         <button class="btn btn--accent" type="button" (click)="onOpenCreate()">Добавить товар</button>
@@ -37,7 +37,7 @@
 
     @if (loading()) {
       <p class="product-list-page__hint">Загрузка каталога…</p>
-    } @else if (filtered().length === 0) {
+    } @else if (filtered().length == 0) {
       <p class="product-list-page__hint">Ничего не найдено. Измените запрос или добавьте товар.</p>
     }
 

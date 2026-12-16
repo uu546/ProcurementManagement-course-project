@@ -1,0 +1,53 @@
+<section class="forecast-page">
+  <div class="container">
+    <header class="forecast-page__head rise">
+      <div>
+        <h1 class="forecast-page__title">Прогноз потребностей отдела "{{session()?.departmentName}}"</h1>
+        <p class="forecast-page__lead">
+          <!-- Модель SSA (ML.NET) обучается на истории закупок пары «отдел × товар» и предсказывает количество на следующий
+          календарный месяц. -->
+        </p>
+      </div>
+    </header>
+    @if (catalogError(); as message) {
+      <div class="alert alert--danger" role="alert">{{ message }}</div>
+    }
+    <app-forecast-controls
+      [departmentName]="departmentName()"
+      [products]="products()"
+      [selectedProductId]="selectedProductId()"
+      [loading]="loading()"
+      (productChange)="onProductChange($event)"
+      (submitted)="onRecalculate()"
+    />
+    @if (loading()) {
+      <p class="forecast-page__hint">Обучаем модель и строим прогноз…</p>
+    }
+    @if (insufficient()) {
+      <div class="alert alert--info rise" role="status">
+        <strong>Истории недостаточно.</strong>
+        <!-- По выбранной паре «отдел × товар» нет наблюдений или их меньше минимума модели. Прогноз не формируется —
+        выберите другой товар. -->
+        <!-- @if (error(); as message) {
+          <span class="forecast-page__detail">{{ message }}</span>
+        } -->
+      </div>
+    } @else if (error(); as message) {
+      <div class="alert alert--danger" role="alert">{{ message }}</div>
+    }
+    @if (forecast(); as forecast) {
+      <app-forecast-result [forecast]="forecast" />
+      <app-forecast-history-table [history]="forecast.history" />
+    } @else if (!loading() && selectedProductId() === null) {
+      <p class="forecast-page__hint">Выберите товар, чтобы получить прогноз и историю закупок.</p>
+    }
+    <!-- @if (canSeeQuality()) {
+      <app-model-quality-panel
+        [backtest]="backtest()"
+        [loading]="backtestLoading()"
+        [error]="backtestError()"
+        (run)="onRunBacktest()"
+      />
+    } -->
+  </div>
+</section>

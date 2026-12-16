@@ -5,6 +5,7 @@ export interface JwtPayload {
   email?: string;
   role?: string | string[];
   department_id?: string;
+  department_name?: string;
   first_name?: string;
   last_name?: string;
   user_full_name?: string;

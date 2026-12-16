@@ -1,4 +1,4 @@
-import { Component, input, output } from '@angular/core';
+import { Component, input, OnInit, output } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { SignInFormValue } from '../../models/sign-in-form-value';
 
@@ -9,7 +9,7 @@ import { SignInFormValue } from '../../models/sign-in-form-value';
   styleUrl: './sign-in-form.component.scss',
   templateUrl: './sign-in-form.component.html',
 })
-export class SignInFormComponent {
+export class SignInFormComponent implements OnInit {
   /** Признак выполнения запроса. */
   readonly loading = input(false);
 
@@ -18,6 +18,11 @@ export class SignInFormComponent {
 
   /** Событие отправки валидных значений формы. */
   readonly submitted = output<SignInFormValue>();
+
+  ngOnInit(): void {
+    this.form.controls.email.setValue('employee.it@demo.local');
+    this.form.controls.password.setValue('demo');
+  }
 
   /** Группа контролов формы входа. */
   readonly form = new FormGroup({

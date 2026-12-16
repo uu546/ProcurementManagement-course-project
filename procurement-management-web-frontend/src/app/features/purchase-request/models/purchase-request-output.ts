@@ -30,6 +30,11 @@ export interface PurchaseRequestOutput {
   /** Дата и время решения (UTC). */
   decidedAt: string | null;
 
+  /**
+   * ФИО менеджера, принявшего решение.
+   */
+  decidedFullName: string | null;
+
   /** Комментарий менеджера при отклонении. */
   decisionComment: string | null;
 

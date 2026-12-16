@@ -142,9 +142,10 @@ export class AuthService {
       accessToken: tokens.accessToken,
       refreshToken: tokens.refreshToken,
       userId: Number(payload.sub ?? 0),
-      email: String(payload.email ?? ''),
-      fullName: String(payload.user_full_name ?? `${payload.last_name ?? ''} ${payload.first_name ?? ''}`.trim()),
+      email: payload.email ?? '',
+      fullName: payload.user_full_name?.trim() ?? '',
       departmentId: Number(payload.department_id ?? 0),
+      departmentName: payload.department_name ?? '',
       roles,
       expiresAt: (payload.exp ?? 0) * 1000,
     };

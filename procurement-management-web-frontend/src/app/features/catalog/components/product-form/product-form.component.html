@@ -16,9 +16,11 @@
 
     <label class="field">
       <span class="field__label">Цена, ₽</span>
-      <input class="field__control" type="number" step="0.01" min="0.01" formControlName="price" />
+      <input class="field__control" type="number" step="0.01" min="0.01" max="10000000" formControlName="price" />
       @if (form.controls.price.invalid && form.controls.price.touched) {
-        <span class="field__error">Цена должна быть больше нуля.</span>
+        <span class="field__error"
+          >Цена должна быть больше нуля и меньше {{ form.get('price')?.getError('max')?.max }}.</span
+        >
       }
     </label>
   </div>
