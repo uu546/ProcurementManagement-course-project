@@ -28,51 +28,44 @@ public static class PurchaseRequestSeeder
             return;
         }
 
-        IList<ApplicationUser> employees = await userManager.GetUsersInRoleAsync(AppRoles.Employee);
+        IList<ApplicationUser> creators = (await userManager.GetUsersInRoleAsync(AppRoles.Employee)).Take(3).ToList();
 
-        if (employees.Count == 0)
+        IList<ProductEntity> products = await db.Products
+         .AsNoTracking()
+         .OrderBy(p => p.Id)
+         .Take(6)
+         .ToListAsync(cancellationToken);
+
+        List<PurchaseRequestEntity> purchaseRequests = new();
+        int productIndex = 0;
+        foreach (var c in creators)
         {
-            return;
-        }
-
-        ApplicationUser creator = employees[0];
-
-        List<ProductEntity> products = await db.Products
-            .AsNoTracking()
-            .OrderBy(p => p.Id)
-            .Take(2)
-            .ToListAsync(cancellationToken);
-
-        if (products.Count < 2)
-        {
-            return;
-        }
-
-        PurchaseRequestEntity purchaseRequest = new()
-        {
-            CreatorDepartmentId = creator.DepartmentId,
-            CreatedBy = creator.Id,
-            CreatorFullName = $"{creator.LastName} {creator.FirstName}",
-            Status = PurchaseRequestStatusEnum.PendingApproval,
-            CreatedAt = DateTime.UtcNow,
-            PurchaseRequestItemEntities =
-            [
-                new()
+            purchaseRequests.Add(new PurchaseRequestEntity
+            {
+                CreatorDepartmentId = c.DepartmentId,
+                CreatedBy = c.Id,
+                CreatorFullName = $"{c.LastName} {c.FirstName}",
+                Status = PurchaseRequestStatusEnum.PendingApproval,
+                CreatedAt = DateTime.UtcNow,
+                PurchaseRequestItemEntities =
+           [
+               new()
                 {
-                    ProductId = products[0].Id,
+                    ProductId = products[productIndex++].Id,
                     Quantity = 10,
                     ProductUnitPrice = products[0].Price
                 },
                 new()
                 {
-                    ProductId = products[1].Id,
+                    ProductId = products[productIndex++].Id,
                     Quantity = 2,
                     ProductUnitPrice = products[1].Price
                 }
-            ]
-        };
+           ]
+            });
+        }
 
-        await db.PurchaseRequests.AddAsync(purchaseRequest, cancellationToken);
+        await db.PurchaseRequests.AddRangeAsync(purchaseRequests, cancellationToken);
         await db.SaveChangesAsync(cancellationToken);
     }
 }
