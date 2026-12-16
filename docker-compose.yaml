@@ -16,33 +16,33 @@ services:
       timeout: 3s
       retries: 10
 
-  pmw-api:
+  pmw-backend:
     build:
       context: ./ProcurementManagementWeb
       dockerfile: ./Dockerfile
-    container_name: pmw-api
+    container_name: pmw-backend
     environment:
       ASPNETCORE_ENVIRONMENT: Development
-      ASPNETCORE_HTTP_PORTS: 5000
+      ASPNETCORE_HTTP_PORTS: 5001
       ConnectionStrings__DefaultConnection: "Host=pmw-db;Port=5432;Database=procurement_management_db;Username=procurement_user;Password=procurement_password"
       Images__PhysicalPath: "/app/images"
     ports:
-      - "5000:5000"
+      - "5001:5001"
     volumes:
       - ./ProcurementManagementWeb/images:/app/images
     depends_on:
       pmw-db:
         condition: service_healthy
 
-  pmw-web:
+  pmw-frontend:
     build:
       context: ./procurement-management-web-frontend
       dockerfile: Dockerfile
-    container_name: pmw-web
+    container_name: pmw-frontend
     ports:
       - "8080:80"
     depends_on:
-      pmw-api:
+      pmw-backend:
         condition: service_started
 
 volumes:

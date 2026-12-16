@@ -29,7 +29,10 @@ export class ProductCardComponent {
   /** URL изображения товара или заглушки. */
   protected readonly imageSrc = computed(() => {
     const imageUrl = this.product().imageUrl;
-    return !imageUrl || this.imageFailed() ? 'images/default-image.png' : `${environment.apiBaseUrl}${imageUrl}`;
+
+    return !imageUrl || this.imageFailed()
+      ? `${environment.apiBaseUrl}/images/default-image.png`
+      : `${environment.apiBaseUrl}${imageUrl}`;
   });
 
   constructor() {
