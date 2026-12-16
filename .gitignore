@@ -445,10 +445,3 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 desktop.ini
-
-TestResults/
-images/
-**/*.user
-**/.vs/
-**/obj/
-**/bin/
