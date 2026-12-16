@@ -11,6 +11,11 @@ public static class AppClaims
     public const string DepartmentId = "department_id";
 
     /// <summary>
+    /// Claim с названием отдела.
+    /// </summary>
+    public const string DepartmentName = "department_name";
+
+    /// <summary>
     /// Claim с именем пользователя.
     /// </summary>
     public const string FirstName = "first_name";

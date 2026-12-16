@@ -116,7 +116,7 @@ public class PurchaseRequestRepository : IPurchaseRequestRepository
     }
 
     /// <inheritdoc />
-    public async Task DecidePurchaseRequestAsync(int requestId, int managerId,
+    public async Task DecidePurchaseRequestAsync(int requestId, int managerId, string managerFullName,
         PurchaseRequestStatusEnum decisionStatus, string? decisionComment,
         CancellationToken cancellationToken = default)
     {
@@ -146,6 +146,7 @@ public class PurchaseRequestRepository : IPurchaseRequestRepository
 
             result.Status = decisionStatus;
             result.DecidedBy = managerId;
+            result.DecidedFullName = managerFullName;
             result.DecidedAt = DateTime.UtcNow;
             result.DecisionComment = decisionStatus == PurchaseRequestStatusEnum.Rejected
                 ? decisionComment

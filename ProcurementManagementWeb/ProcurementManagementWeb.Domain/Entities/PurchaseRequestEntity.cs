@@ -43,6 +43,11 @@ public class PurchaseRequestEntity
     public int? DecidedBy { get; set; }
 
     /// <summary>
+    /// ФИО менеджера, принявшего решение.
+    /// </summary>
+    public string? DecidedFullName { get; set; }
+
+    /// <summary>
     /// Дата и время решения по заявке.
     /// </summary>
     public DateTime? DecidedAt { get; set; }

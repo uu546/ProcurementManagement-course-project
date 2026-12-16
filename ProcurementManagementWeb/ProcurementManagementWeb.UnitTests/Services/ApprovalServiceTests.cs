@@ -85,8 +85,9 @@ public class ApprovalServiceTests
 
         await _service.ApprovePurchaseRequestAsync(42);
 
+    //TODO: заменить на получение из обьекта
         _requestRepository.Verify(r => r.DecidePurchaseRequestAsync(
-            42, 3, PurchaseRequestStatusEnum.Approved, null, It.IsAny<CancellationToken>()), Times.Once);
+            42, 3, "Петров Михаил", PurchaseRequestStatusEnum.Approved, null, It.IsAny<CancellationToken>()), Times.Once);
     }
 
     /// <summary>
@@ -116,6 +117,6 @@ public class ApprovalServiceTests
         await _service.RejectPurchaseRequestAsync(42, input);
 
         _requestRepository.Verify(r => r.DecidePurchaseRequestAsync(
-            42, 3, PurchaseRequestStatusEnum.Rejected, "не согласовано", It.IsAny<CancellationToken>()), Times.Once);
+            42, 3, "Петров Михаил", PurchaseRequestStatusEnum.Rejected, "не согласовано", It.IsAny<CancellationToken>()), Times.Once);
     }
 }

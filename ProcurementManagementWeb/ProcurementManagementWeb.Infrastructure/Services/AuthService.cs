@@ -158,8 +158,10 @@ public class AuthService : IAuthService
 
         try
         {
-            ApplicationUser? user = await _userManager.FindByEmailAsync(input.Email);
-
+            ApplicationUser? user = await _userManager.Users
+                .Include(d => d.DepartmentEntity)
+                .FirstOrDefaultAsync(u => u.Email == input.Email);
+            
             if (user is null)
             {
                 throw new InvalidOperationException("Ошибка при входе: неверный логин или пароль.");

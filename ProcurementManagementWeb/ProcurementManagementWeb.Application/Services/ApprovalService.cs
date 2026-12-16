@@ -55,7 +55,7 @@ public class ApprovalService : IApprovalService
             }
 
             await _purchaseRequestRepository.DecidePurchaseRequestAsync(purchaseRequestId, _currentUser.UserId,
-                PurchaseRequestStatusEnum.Approved, null, cancellationToken);
+                _currentUser.UserFullName, PurchaseRequestStatusEnum.Approved, null, cancellationToken);
         }
 
         catch (Exception ex)
@@ -94,7 +94,8 @@ public class ApprovalService : IApprovalService
             }
 
             await _purchaseRequestRepository.DecidePurchaseRequestAsync(purchaseRequestId, _currentUser.UserId,
-                PurchaseRequestStatusEnum.Rejected, input.Comment.Trim(), cancellationToken);
+                _currentUser.UserFullName, PurchaseRequestStatusEnum.Rejected,
+                input.Comment.Trim(), cancellationToken);
         }
 
         catch (Exception ex)

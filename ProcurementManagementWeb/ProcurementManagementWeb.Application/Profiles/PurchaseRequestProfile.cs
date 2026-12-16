@@ -38,6 +38,12 @@ public class PurchaseRequestProfile : Profile
             .ForMember(dest => dest.CreatorFullName,
                 opt => opt.MapFrom(src => src.CreatorFullName))
 
+            .ForMember(dest => dest.DecidedFullName,
+                opt => opt.MapFrom(src => string.IsNullOrWhiteSpace(src.DecidedFullName)
+                ?
+                " "
+                : src.DecidedFullName))
+
             .ForMember(dest => dest.DepartmentName,
                 opt => opt.MapFrom(src => src.DepartmentEntity != null
                 ? src.DepartmentEntity.Name

@@ -45,11 +45,10 @@ public class PurchaseRequestOutput
     /// </summary>
     public int? DecidedBy { get; set; }
 
-    //TODO: Адаптировать
     /// <summary>
-    /// ФИО менеджера.
+    /// ФИО менеджера, принявшего решение.
     /// </summary>
-    //public string? DecideFullName { get; set; }
+    public string? DecidedFullName { get; set; }
 
     /// <summary>
     /// Дата и время решения (UTC).

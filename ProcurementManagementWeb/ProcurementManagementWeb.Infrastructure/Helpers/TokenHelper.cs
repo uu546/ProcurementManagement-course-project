@@ -29,6 +29,7 @@ public static class TokenHelper
             new(ClaimTypes.NameIdentifier, user.Id.ToString()),
             new(ClaimTypes.Email, user.Email ?? string.Empty),
             new(AppClaims.DepartmentId, user.DepartmentId.ToString()),
+            new(AppClaims.DepartmentName, user.DepartmentEntity!.Name),
             new(AppClaims.FirstName, user.FirstName),
             new(AppClaims.LastName, user.LastName),
             new(AppClaims.UserFullName, $"{user.LastName} {user.FirstName}")

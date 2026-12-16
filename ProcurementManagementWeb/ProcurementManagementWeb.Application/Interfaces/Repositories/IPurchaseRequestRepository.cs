@@ -30,7 +30,7 @@ public interface IPurchaseRequestRepository
     /// <summary>
     /// Метод получает Id отдела в котором была создана заявка.
     /// </summary>
-     /// <param name="requestId">Id заявки.</param>
+    /// <param name="requestId">Id заявки.</param>
     /// <param name="cancellationToken">Токен отмены.</param>
     /// <returns>Id отдела.</returns>
     Task<int> GetDepartmentIdByPurchaseRequestAsync(int requestId, CancellationToken cancellationToken = default);
@@ -52,6 +52,7 @@ public interface IPurchaseRequestRepository
     /// <param name="decisionStatus">Статус решения: Approved или Rejected.</param>
     /// <param name="decisionComment">Комментарий при отклонении.</param>
     /// <param name="cancellationToken">Токен отмены.</param>
-    Task DecidePurchaseRequestAsync(int requestId, int managerId, PurchaseRequestStatusEnum decisionStatus,
-        string? decisionComment, CancellationToken cancellationToken = default);
+    Task DecidePurchaseRequestAsync(int requestId, int managerId, string managerFullName, 
+        PurchaseRequestStatusEnum decisionStatus, string? decisionComment,
+        CancellationToken cancellationToken = default);
 }

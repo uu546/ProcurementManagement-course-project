@@ -1,6 +1,7 @@
 ﻿using FluentValidation;
 using FluentValidation.Results;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using ProcurementManagementWeb.Infrastructure.Helpers;
@@ -60,7 +61,17 @@ public class TokenService : ITokenService
 
             string? email = claimsPrincipal.FindFirstValue(ClaimTypes.Email);
 
-            ApplicationUser? user = await _userManager.FindByEmailAsync(email ?? string.Empty);
+            if (string.IsNullOrWhiteSpace(email))
+              
+            {
+                throw new InvalidOperationException("Ошибка при обновлении токена: " +
+                                                     "ошибка получения email адреса.");
+            }
+
+
+            ApplicationUser? user = await _userManager.Users
+                .Include(d => d.DepartmentEntity)
+                .FirstOrDefaultAsync(u => u.Email == email);
 
             if (user is null
                 || user.RefreshToken != input.RefreshToken

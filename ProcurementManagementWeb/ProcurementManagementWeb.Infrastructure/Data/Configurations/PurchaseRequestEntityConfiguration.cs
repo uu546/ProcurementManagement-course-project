@@ -53,6 +53,11 @@ public class PurchaseRequestEntityConfiguration : IEntityTypeConfiguration<Purch
             .HasColumnName("decided_by")
             .HasComment("Id менеджера, принявшего решение. Null, пока заявка не рассмотрена.");
 
+        entity.Property(e => e.DecidedFullName)
+            .HasColumnName("decided_full_name")
+            .HasComment("ФИО менеджера, принявшего решение.")
+            .IsRequired(false);
+
         entity.Property(e => e.DecidedAt)
             .HasColumnName("decided_at")
             .HasColumnType("timestamp with time zone")
