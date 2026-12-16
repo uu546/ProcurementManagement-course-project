@@ -22,6 +22,9 @@ export class PurchaseRequestService {
   /** Источник текста ошибки загрузки списка. */
   private readonly errorSubject = new BehaviorSubject<string | null>(null);
 
+  /** Номер последнего запроса списка для игнорирования устаревших ответов. */
+  private requestsLoadId = 0;
+
   /** Источник текущей заявки. */
   private readonly requestSubject = new BehaviorSubject<PurchaseRequestOutput | null>(null);
 
@@ -54,6 +57,7 @@ export class PurchaseRequestService {
    * @param status Статус согласования или null.
    */
   loadRequests(status: PurchaseRequestStatus | null = null): void {
+    const loadId = ++this.requestsLoadId;
     this.loadingSubject.next(true);
     this.errorSubject.next(null);
 
@@ -61,10 +65,14 @@ export class PurchaseRequestService {
 
     this.http.get<PurchaseRequestOutput[]>(`${environment.apiBaseUrl}/api/purchase-request`, { params }).subscribe({
       next: (requests) => {
+        if (loadId !== this.requestsLoadId) return;
+
         this.requestsSubject.next(requests);
         this.loadingSubject.next(false);
       },
       error: (err: unknown) => {
+        if (loadId !== this.requestsLoadId) return;
+
         this.errorSubject.next(mapHttpError(err).message);
         this.requestsSubject.next([]);
         this.loadingSubject.next(false);

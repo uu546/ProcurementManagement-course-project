@@ -160,7 +160,7 @@ public class AuthService : IAuthService
         {
             ApplicationUser? user = await _userManager.Users
                 .Include(d => d.DepartmentEntity)
-                .FirstOrDefaultAsync(u => u.Email == input.Email);
+                .FirstOrDefaultAsync(u => u.Email == input.Email, cancellationToken);
             
             if (user is null)
             {
