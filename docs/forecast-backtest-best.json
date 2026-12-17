@@ -1,0 +1,322 @@
+{
+  "windowSize": 4,
+  "seriesLength": 12,
+  "holdout": 3,
+  "evaluatedSeries": 10,
+  "skippedSeries": 0,
+  "aggregateMae": 0.767,
+  "aggregateRmse": 0.89,
+  "aggregateMapePercent": 14.787,
+  "series": [
+    {
+      "departmentCode": "FINANCE",
+      "productCode": "HEADSET-SONY",
+      "trainObservations": 21,
+      "mae": 0.443,
+      "rmse": 0.541,
+      "mapePercent": 8.367,
+      "points": [
+        {
+          "year": 2026,
+          "month": 10,
+          "actual": 5,
+          "predicted": 5.88,
+          "absoluteError": 0.88
+        },
+        {
+          "year": 2026,
+          "month": 11,
+          "actual": 6,
+          "predicted": 5.81,
+          "absoluteError": 0.19
+        },
+        {
+          "year": 2026,
+          "month": 12,
+          "actual": 6,
+          "predicted": 5.74,
+          "absoluteError": 0.26
+        }
+      ]
+    },
+    {
+      "departmentCode": "FINANCE",
+      "productCode": "LAPTOP-HP",
+      "trainObservations": 21,
+      "mae": 1.137,
+      "rmse": 1.172,
+      "mapePercent": 20.633,
+      "points": [
+        {
+          "year": 2026,
+          "month": 10,
+          "actual": 5,
+          "predicted": 6.52,
+          "absoluteError": 1.52
+        },
+        {
+          "year": 2026,
+          "month": 11,
+          "actual": 6,
+          "predicted": 6.84,
+          "absoluteError": 0.84
+        },
+        {
+          "year": 2026,
+          "month": 12,
+          "actual": 6,
+          "predicted": 7.05,
+          "absoluteError": 1.05
+        }
+      ]
+    },
+    {
+      "departmentCode": "HR",
+      "productCode": "CHAIR-ERGO",
+      "trainObservations": 21,
+      "mae": 0.443,
+      "rmse": 0.545,
+      "mapePercent": 10.35,
+      "points": [
+        {
+          "year": 2026,
+          "month": 10,
+          "actual": 4,
+          "predicted": 4.89,
+          "absoluteError": 0.89
+        },
+        {
+          "year": 2026,
+          "month": 11,
+          "actual": 5,
+          "predicted": 4.82,
+          "absoluteError": 0.18
+        },
+        {
+          "year": 2026,
+          "month": 12,
+          "actual": 5,
+          "predicted": 4.74,
+          "absoluteError": 0.26
+        }
+      ]
+    },
+    {
+      "departmentCode": "HR",
+      "productCode": "DESK-ADJ",
+      "trainObservations": 21,
+      "mae": 0.997,
+      "rmse": 1.004,
+      "mapePercent": 28.022,
+      "points": [
+        {
+          "year": 2026,
+          "month": 10,
+          "actual": 3,
+          "predicted": 3.94,
+          "absoluteError": 0.94
+        },
+        {
+          "year": 2026,
+          "month": 11,
+          "actual": 3,
+          "predicted": 3.88,
+          "absoluteError": 0.88
+        },
+        {
+          "year": 2026,
+          "month": 12,
+          "actual": 5,
+          "predicted": 3.83,
+          "absoluteError": 1.17
+        }
+      ]
+    },
+    {
+      "departmentCode": "IT",
+      "productCode": "KEYBOARD-LOGI",
+      "trainObservations": 21,
+      "mae": 0.563,
+      "rmse": 0.565,
+      "mapePercent": 6.773,
+      "points": [
+        {
+          "year": 2026,
+          "month": 10,
+          "actual": 8,
+          "predicted": 8.6,
+          "absoluteError": 0.6
+        },
+        {
+          "year": 2026,
+          "month": 11,
+          "actual": 8,
+          "predicted": 8.51,
+          "absoluteError": 0.51
+        },
+        {
+          "year": 2026,
+          "month": 12,
+          "actual": 9,
+          "predicted": 8.42,
+          "absoluteError": 0.58
+        }
+      ]
+    },
+    {
+      "departmentCode": "IT",
+      "productCode": "LAPTOP-HP",
+      "trainObservations": 21,
+      "mae": 0.493,
+      "rmse": 0.659,
+      "mapePercent": 13.361,
+      "points": [
+        {
+          "year": 2026,
+          "month": 10,
+          "actual": 4,
+          "predicted": 2.89,
+          "absoluteError": 1.11
+        },
+        {
+          "year": 2026,
+          "month": 11,
+          "actual": 3,
+          "predicted": 2.84,
+          "absoluteError": 0.16
+        },
+        {
+          "year": 2026,
+          "month": 12,
+          "actual": 3,
+          "predicted": 2.79,
+          "absoluteError": 0.21
+        }
+      ]
+    },
+    {
+      "departmentCode": "IT",
+      "productCode": "MON-DELL-24",
+      "trainObservations": 21,
+      "mae": 1.1,
+      "rmse": 1.129,
+      "mapePercent": 20.59,
+      "points": [
+        {
+          "year": 2026,
+          "month": 10,
+          "actual": 5,
+          "predicted": 6.28,
+          "absoluteError": 1.28
+        },
+        {
+          "year": 2026,
+          "month": 11,
+          "actual": 5,
+          "predicted": 6.28,
+          "absoluteError": 1.28
+        },
+        {
+          "year": 2026,
+          "month": 12,
+          "actual": 7,
+          "predicted": 6.26,
+          "absoluteError": 0.74
+        }
+      ]
+    },
+    {
+      "departmentCode": "SALES",
+      "productCode": "LAPTOP-HP",
+      "trainObservations": 21,
+      "mae": 0.853,
+      "rmse": 0.92,
+      "mapePercent": 14.743,
+      "points": [
+        {
+          "year": 2026,
+          "month": 10,
+          "actual": 5,
+          "predicted": 6.34,
+          "absoluteError": 1.34
+        },
+        {
+          "year": 2026,
+          "month": 11,
+          "actual": 7,
+          "predicted": 6.37,
+          "absoluteError": 0.63
+        },
+        {
+          "year": 2026,
+          "month": 12,
+          "actual": 7,
+          "predicted": 6.41,
+          "absoluteError": 0.59
+        }
+      ]
+    },
+    {
+      "departmentCode": "SALES",
+      "productCode": "MON-DELL-24",
+      "trainObservations": 21,
+      "mae": 0.343,
+      "rmse": 0.453,
+      "mapePercent": 8.133,
+      "points": [
+        {
+          "year": 2026,
+          "month": 10,
+          "actual": 5,
+          "predicted": 4.9,
+          "absoluteError": 0.1
+        },
+        {
+          "year": 2026,
+          "month": 11,
+          "actual": 5,
+          "predicted": 4.83,
+          "absoluteError": 0.17
+        },
+        {
+          "year": 2026,
+          "month": 12,
+          "actual": 4,
+          "predicted": 4.76,
+          "absoluteError": 0.76
+        }
+      ]
+    },
+    {
+      "departmentCode": "SALES",
+      "productCode": "SOFA",
+      "trainObservations": 21,
+      "mae": 1.31,
+      "rmse": 1.37,
+      "mapePercent": 17.171,
+      "points": [
+        {
+          "year": 2026,
+          "month": 10,
+          "actual": 6,
+          "predicted": 7.19,
+          "absoluteError": 1.19
+        },
+        {
+          "year": 2026,
+          "month": 11,
+          "actual": 9,
+          "predicted": 7.15,
+          "absoluteError": 1.85
+        },
+        {
+          "year": 2026,
+          "month": 12,
+          "actual": 8,
+          "predicted": 7.11,
+          "absoluteError": 0.89
+        }
+      ]
+    }
+  ]
+}
