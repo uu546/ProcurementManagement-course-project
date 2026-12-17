@@ -3,9 +3,9 @@
     <header class="purchase-request-list-page__head rise">
       <div>
         <h1 class="purchase-request-list-page__title">Заявки на закупку отдела "{{ session()?.departmentName }}"</h1>
-        <p class="purchase-request-list-page__lead">
+        <!-- <p class="purchase-request-list-page__lead">
           Видны все заявки вашего отдела. Новая заявка сразу уходит менеджеру отдела на согласование.
-        </p>
+        </p> -->
       </div>
       @if (canCreate()) {
         <a class="btn btn--accent" routerLink="/purchase-request/new">Создать заявку</a>

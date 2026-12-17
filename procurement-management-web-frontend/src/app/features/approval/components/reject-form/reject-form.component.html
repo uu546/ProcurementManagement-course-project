@@ -21,7 +21,7 @@
   </label>
 
   <div class="reject-form__actions">
-    <button class="btn btn--danger" type="submit" [disabled]="loading()">
+    <button class="btn btn--danger" type="submit" [disabled]="loading() || commentLength() === 0">
       {{ loading() ? 'Отклоняем…' : 'Отклонить заявку' }}
     </button>
     <button class="btn btn--ghost" type="button" (click)="onCancel()">Отмена</button>
