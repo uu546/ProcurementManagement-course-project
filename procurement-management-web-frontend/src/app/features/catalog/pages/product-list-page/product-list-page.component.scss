@@ -49,24 +49,6 @@
 
 .product-list-page__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 380px));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 16px;
-}
-
-@media (max-width: 1000px) {
-  .product-list-page__grid {
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  }
-}
-
-@media (max-width: 760px) {
-  .product-list-page__grid {
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  }
-}
-
-@media (max-width: 520px) {
-  .product-list-page__grid {
-    grid-template-columns: 1fr;
-  }
 }
