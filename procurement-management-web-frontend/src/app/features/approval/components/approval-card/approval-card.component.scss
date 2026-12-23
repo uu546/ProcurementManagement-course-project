@@ -1,8 +1,9 @@
 .approval-card {
   display: grid;
   gap: 14px;
-  padding: 20px;
+  padding: 20px 10px;
   border-left: 4px solid var(--amber);
+  min-width: 0;
 }
 
 .approval-card__head {
@@ -19,10 +20,15 @@
   color: var(--ink);
   text-decoration: none;
 
-  &:hover { color: var(--amber); }
+  &:hover {
+    color: var(--amber);
+  }
 }
 
-.approval-card__meta { display: grid; gap: 6px; }
+.approval-card__meta {
+  display: grid;
+  gap: 6px;
+}
 
 .approval-card__meta-row {
   display: flex;
@@ -30,8 +36,13 @@
   gap: 12px;
   font-size: 13px;
 
-  dt { color: var(--text-muted); }
-  dd { font-weight: 600; text-align: right; }
+  dt {
+    color: var(--text-muted);
+  }
+  dd {
+    font-weight: 600;
+    text-align: right;
+  }
 }
 
 .approval-card__total {
@@ -40,7 +51,10 @@
   color: var(--amber);
 }
 
-.approval-card__toggle { justify-self: start; padding: 8px 12px; }
+.approval-card__toggle {
+  justify-self: start;
+  padding: 8px 12px;
+}
 
 .approval-card__comment {
   padding: 10px 12px;
@@ -56,5 +70,7 @@
   padding-top: 12px;
   border-top: 1px solid var(--line);
 
-  .btn { flex: 1; }
+  .btn {
+    flex: 1;
+  }
 }
