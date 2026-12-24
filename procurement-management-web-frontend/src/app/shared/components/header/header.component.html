@@ -5,25 +5,81 @@
       <span>Управление закупками</span>
     </a>
 
-    <nav aria-label="Основная навигация">
-      <a class="app-header__link" routerLink="/overview" routerLinkActive="app-header__link--active">Инфо</a>
-      <a class="app-header__link" routerLink="/purchase-request" routerLinkActive="app-header__link--active">Заявки</a>
+    <nav
+      class="app-header__nav-menu"
+      aria-label="Основная навигация"
+      [class.app-header__nav-menu--active]="isMenuOpen()"
+    >
+      <a
+        (click)="onToggleMenu()"
+        class="app-header__link"
+        routerLink="/overview"
+        routerLinkActive="app-header__link--active"
+        >Инфо</a
+      >
+      <a
+        (click)="onToggleMenu()"
+        class="app-header__link"
+        routerLink="/purchase-request"
+        routerLinkActive="app-header__link--active"
+        >Заявки</a
+      >
       @if (session()?.roles?.includes('DepartmentManager')) {
-        <a class="app-header__link" routerLink="/approval" routerLinkActive="app-header__link--active">Согласование</a>
+        <a
+          (click)="onToggleMenu()"
+          class="app-header__link"
+          routerLink="/approval"
+          routerLinkActive="app-header__link--active"
+          >Согласование</a
+        >
       }
-      <a class="app-header__link" routerLink="/forecast" routerLinkActive="app-header__link--active">Прогноз</a>
-      <a class="app-header__link" routerLink="/products" routerLinkActive="app-header__link--active">Товары</a>
-      <a class="app-header__link" routerLink="/departments" routerLinkActive="app-header__link--active">Отделы</a>
+      <a
+        (click)="onToggleMenu()"
+        class="app-header__link"
+        routerLink="/forecast"
+        routerLinkActive="app-header__link--active"
+        >Прогноз</a
+      >
+      <a
+        (click)="onToggleMenu()"
+        class="app-header__link"
+        routerLink="/products"
+        routerLinkActive="app-header__link--active"
+        >Товары</a
+      >
+      <a
+        (click)="onToggleMenu()"
+        class="app-header__link"
+        routerLink="/departments"
+        routerLinkActive="app-header__link--active"
+        >Отделы</a
+      >
     </nav>
-
-    <div class="app-header__user">
+    <div class="app-header__user-action">
       @if (session(); as session) {
-        <span class="app-header__name">{{ session.fullName }}</span>
-        <span class="badge badge--role">
-          {{ session.roles.includes('DepartmentManager') ? 'Менеджер' : 'Сотрудник' }}
-        </span>
+        <div class="app-header__user">
+          <span class="app-header__name">{{ session.fullName }}</span>
+          <span class="badge badge--role">
+            {{ session.roles.includes('DepartmentManager') ? 'Менеджер' : 'Сотрудник' }}
+          </span>
+        </div>
+
         <button class="btn btn--ghost app-header__logout" type="button" (click)="onLogout()">Выйти</button>
       }
+
+      <div class="app-header__hamburger">
+        <button
+          class="app-header__hamburger-button"
+          type="button"
+          [class.app-header__hamburger-button--active]="isMenuOpen()"
+          (click)="onToggleMenu()"
+          [attr.aria-lable]="isMenuOpen() ? 'Закрыть меню' : 'Открыть меню'"
+        >
+          <span class="app-header__hamburger-line"></span>
+          <span class="app-header__hamburger-line"></span>
+          <span class="app-header__hamburger-line"></span>
+        </button>
+      </div>
     </div>
   </div>
 </header>

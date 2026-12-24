@@ -1,3 +1,7 @@
+:host {
+  container-type: inline-size;
+}
+
 .purchase-request-items-table {
   overflow-x: auto;
 }
@@ -10,3 +14,70 @@
 .purchase-request-items-table__total {
   font-weight: 700;
 }
+// /* Когда ширина контейнера (карточки) меньше 560px — превращаем строки в компактные блоки */
+// @container (max-width: 560px) {
+//   .purchase-request-items-table {
+//     overflow-x: visible;
+//     padding: 0;
+//     border: none;
+//     background: transparent;
+//     box-shadow: none;
+//   }
+
+// //   .table,
+//   .table tbody,
+//   .table tr,
+//   .table td {
+//     display: block;
+//     width: 100%;
+//   }
+
+//   .table__head {
+//     display: none;
+//   }
+
+//   .table__row {
+//     padding: 10px 12px;
+//     margin-bottom: 8px;
+//     border: 1px solid var(--border-color, #e2e8f0);
+//     border-radius: 8px;
+//     background: var(--surface, #fff);
+//   }
+
+//   .table__row:last-child {
+//     margin-bottom: 0;
+//   }
+
+//   .table td {
+//     display: flex;
+//     justify-content: space-between;
+//     align-items: baseline;
+//     gap: 12px;
+//     padding: 4px 0;
+//     border: none;
+//     text-align: right;
+//   }
+
+//   /* Название товара выводим во всю ширину сверху */
+//   .table td.purchase-request-items-table__name {
+//     display: block;
+//     text-align: left;
+//     font-weight: 600;
+//     padding-bottom: 6px;
+//     margin-bottom: 4px;
+//     border-bottom: 1px solid var(--border-color, #f1f5f9);
+//   }
+
+//   .table td.purchase-request-items-table__name::before {
+//     display: none;
+//   }
+
+//   /* Подписи слева для остальных полей */
+//   .table td::before {
+//     content: attr(data-label);
+//     font-size: 12px;
+//     font-weight: 500;
+//     color: var(--text-muted);
+//     text-align: left;
+//   }
+// }

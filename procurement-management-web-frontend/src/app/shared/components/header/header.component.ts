@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../../core/auth/auth.service';
@@ -16,6 +16,12 @@ export class HeaderComponent {
 
   /** Сессия пользователя как сигнал компонента. */
   protected readonly session = toSignal(this.auth.session$, { initialValue: this.auth.getSession() });
+
+  protected readonly isMenuOpen = signal<boolean>(false);
+
+  onToggleMenu() {
+    this.isMenuOpen.update((c) => !c);
+  }
 
   /** Обработчик выхода из аккаунта. */
   protected onLogout(): void {
