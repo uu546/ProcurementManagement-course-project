@@ -7,7 +7,7 @@ import { AuthService } from '../../../../core/auth/auth.service';
 import { DepartmentLookup } from '../../../../core/auth/department-lookup';
 import { SignUpFormComponent } from '../../components/sign-up-form/sign-up-form.component';
 import { SignUpFormValue } from '../../models/sign-up-form-value';
-import { catchError, EMPTY, switchMap, throwError } from 'rxjs';
+import { switchMap } from 'rxjs';
 
 /** Страница регистрации сотрудника. */
 @Component({
