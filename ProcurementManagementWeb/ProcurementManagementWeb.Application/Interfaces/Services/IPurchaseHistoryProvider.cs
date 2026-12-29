@@ -21,6 +21,6 @@ public interface IPurchaseHistoryProvider
     /// <param name="productCode">Код товара.</param>
     /// <param name="cancellationToken">Токен отмены.</param>
     /// <returns>Точки ряда.</returns>
-    Task<IReadOnlyList<PurchaseHistoryPoint>> GetSeriesAsync(string departmentCode, string productCode,
+    Task<IReadOnlyList<PurchaseHistoryPoint>> GetHistoryAsync(string departmentCode, string productCode,
         CancellationToken cancellationToken = default);
 }
