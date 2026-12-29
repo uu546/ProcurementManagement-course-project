@@ -28,8 +28,7 @@ public class ForecastService : IForecastService
     /// <param name="departmentRepository">Репозиторий отделов.</param>
     /// <param name="currentUser">Контекст текущего пользователя.</param>
     /// <param name="logger">Логгер.</param>
-    public ForecastService(
-        IPurchaseHistoryProvider historyProvider,
+    public ForecastService(IPurchaseHistoryProvider historyProvider,
         IForecastProvider forecastProvider,
         IProductRepository productRepository,
         IDepartmentRepository departmentRepository,
@@ -72,18 +71,27 @@ public class ForecastService : IForecastService
                                                $"отдел не найден. DepartmentId: {_currentUser.DepartmentId}.");
             }
 
-            IReadOnlyList<PurchaseHistoryPoint> points = await _historyProvider
-                .GetSeriesAsync(department.Code, product.Code, cancellationToken);
+            IReadOnlyList<PurchaseHistoryPoint> points = await _historyProvider.GetHistoryAsync(department.Code,
+                product.Code, cancellationToken);
 
             if (points.Count < _forecastProvider.MinimumObservations)
             {
-                throw new InvalidOperationException("Ошибка при построении прогноза: " +
+                throw new InvalidOperationException(
+                    $"Ошибка при построении прогноза: " +
                     $"недостаточно исторических данных. DepartmentCode: {department.Code}. " +
                     $"ProductCode: {product.Code}. Observations: {points.Count}. " +
                     $"Required: {_forecastProvider.MinimumObservations}.");
             }
 
-            int quantity = await _forecastProvider.PredictNextMonthQuantityAsync(points, cancellationToken);
+            IReadOnlyList<double> predictions = await _forecastProvider.PredictAsync(points, 1, cancellationToken);
+
+            if (!predictions.Any())
+            {
+                throw new InvalidOperationException("Ошибка при построении прогноза: " +
+                                                    "провайдер не вернут прогнозных значений.");
+            }
+
+            int quantity = (int)Math.Round(predictions[0], MidpointRounding.AwayFromZero);
 
             DateTime nextMonth = DateTime.UtcNow.AddMonths(1);
 
@@ -111,6 +119,7 @@ public class ForecastService : IForecastService
 
             return result;
         }
+
         catch (Exception ex)
         {
             _logger.LogError(ex, ex.Message);
