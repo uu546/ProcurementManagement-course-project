@@ -13,12 +13,11 @@ public interface IForecastProvider
     int MinimumObservations { get; }
 
     /// <summary>
-    /// Метод прогнозирует количество закупок на заданное число месяцев вперёд.
+    /// Метод прогнозирует количество закупок на следующий месяц.
     /// </summary>
     /// <param name="points">Точки ряда, упорядоченные по году и месяцу.</param>
-    /// <param name="horizon">Горизонт прогноза в месяцах.</param>
     /// <param name="cancellationToken">Токен отмены.</param>
     /// <returns>Неотрицательные прогнозные значения без округления.</returns>
-    Task<IReadOnlyList<double>> PredictAsync(IReadOnlyList<PurchaseHistoryPoint> points, int horizon,
+    Task<double> GetPredictNextMonthAsync(IReadOnlyList<PurchaseHistoryPoint> points,
         CancellationToken cancellationToken = default);
 }

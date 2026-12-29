@@ -62,8 +62,8 @@ public class ForecastService : IForecastService
                                                $"товар не найден. ProductId: {productId}.");
             }
 
-            DepartmentEntity? department = await _departmentRepository
-                .GetDepartmentByIdAsync(_currentUser.DepartmentId, cancellationToken);
+            DepartmentEntity? department = await _departmentRepository.GetDepartmentByIdAsync(
+                _currentUser.DepartmentId, cancellationToken);
 
             if (department is null)
             {
@@ -83,15 +83,9 @@ public class ForecastService : IForecastService
                     $"Required: {_forecastProvider.MinimumObservations}.");
             }
 
-            IReadOnlyList<double> predictions = await _forecastProvider.PredictAsync(points, 1, cancellationToken);
+            double prediction = await _forecastProvider.GetPredictNextMonthAsync(points, cancellationToken);
 
-            if (!predictions.Any())
-            {
-                throw new InvalidOperationException("Ошибка при построении прогноза: " +
-                                                    "провайдер не вернут прогнозных значений.");
-            }
-
-            int quantity = (int)Math.Round(predictions[0], MidpointRounding.AwayFromZero);
+            int quantity = (int)Math.Round(prediction, MidpointRounding.AwayFromZero);
 
             DateTime nextMonth = DateTime.UtcNow.AddMonths(1);
 

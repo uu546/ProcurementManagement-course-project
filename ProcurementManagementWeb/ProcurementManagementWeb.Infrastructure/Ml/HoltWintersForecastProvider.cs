@@ -29,24 +29,18 @@ public sealed class HoltWintersForecastProvider : IForecastProvider
     public int MinimumObservations => _options.SeasonLength * _options.MinimumSeasons;
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<double>> PredictAsync(IReadOnlyList<PurchaseHistoryPoint> points, int horizon,
+    public Task<double> GetPredictNextMonthAsync(IReadOnlyList<PurchaseHistoryPoint> points,
         CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
 
         try
         {
-            if (horizon < 1)
-            {
-                throw new InvalidOperationException("Ошибка при построении прогноза: " +
-                                                    $"горизонт должен быть не меньше 1-го месяца. Horizon: {horizon}.");
-            }
-
             double[] series = PrepareSeries(points, cancellationToken);
 
             HoltWintersState state = Fit(series, cancellationToken);
 
-            IReadOnlyList<double> result = Forecast(state, series.Length, horizon);
+            double result = Forecast(state, series.Length);
 
             return Task.FromResult(result);
         }
@@ -194,21 +188,16 @@ public sealed class HoltWintersForecastProvider : IForecastProvider
     /// </summary>
     /// <param name="state">Состояние модели.</param>
     /// <param name="seriesLength">Число наблюдений ряда.</param>
-    /// <param name="horizon">Горизонт прогноза в месяцах.</param>
     /// <returns>Неотрицательные прогнозные значения.</returns>
-    private double[] Forecast(HoltWintersState state, int seriesLength, int horizon)
+    private double Forecast(HoltWintersState state, int seriesLength)
     {
         int seasonLength = _options.SeasonLength;
-        double[] result = new double[horizon];
 
-        for (int h = 1; h <= horizon; h++)
-        {
-            int phase = (seriesLength + h - 1) % seasonLength;
-            double value = state.Level + h * state.Trend + state.Seasonal[phase];
+        int phase = (seriesLength + 1 - 1) % seasonLength;
+        double value = state.Level + 1 * state.Trend + state.Seasonal[phase];
 
-            // Количество закупок не может быть отрицательным.
-            result[h - 1] = Math.Max(0, value);
-        }
+        // Количество закупок не может быть отрицательным.
+        double result = Math.Max(0, value);
 
         return result;
     }
