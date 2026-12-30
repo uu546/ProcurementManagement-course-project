@@ -76,6 +76,7 @@ public static class DependencyInjection
         services.AddSingleton<IPurchaseHistoryProvider, PurchaseHistoryProvider>();
         services.AddSingleton<IForecastProvider, ExponentialSmoothingForecastProvider>();
         services.AddSingleton<IForecastProvider, HoltWintersForecastProvider>();
+        services.AddSingleton<IForecastBacktester, HoltWintersForecastProvider>();
     }
 
     /// <summary>

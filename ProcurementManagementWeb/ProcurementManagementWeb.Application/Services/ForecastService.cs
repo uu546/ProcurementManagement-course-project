@@ -83,9 +83,10 @@ public class ForecastService : IForecastService
                     $"Required: {_forecastProvider.MinimumObservations}.");
             }
 
-            double prediction = await _forecastProvider.GetPredictNextMonthAsync(points, cancellationToken);
+            int quantity = await _forecastProvider.GetPredictNextMonthAsync(points, cancellationToken);
 
-            int quantity = (int)Math.Round(prediction, MidpointRounding.AwayFromZero);
+            // PurchaseHistoryPoint lastPoint = points.OrderBy(p => p.Year).ThenBy(p => p.Month).Last();
+            // DateOnly nextMonth = new DateOnly(lastPoint.Year, lastPoint.Month, 1).AddMonths(1);
 
             DateTime nextMonth = DateTime.UtcNow.AddMonths(1);
 

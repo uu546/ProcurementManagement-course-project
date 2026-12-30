@@ -18,6 +18,6 @@ public interface IForecastProvider
     /// <param name="points">Точки ряда, упорядоченные по году и месяцу.</param>
     /// <param name="cancellationToken">Токен отмены.</param>
     /// <returns>Неотрицательные прогнозные значения без округления.</returns>
-    Task<double> GetPredictNextMonthAsync(IReadOnlyList<PurchaseHistoryPoint> points,
+    Task<int> GetPredictNextMonthAsync(IReadOnlyList<PurchaseHistoryPoint> points,
         CancellationToken cancellationToken = default);
 }
