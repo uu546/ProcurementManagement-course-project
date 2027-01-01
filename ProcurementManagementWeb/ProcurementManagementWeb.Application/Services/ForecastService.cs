@@ -28,8 +28,7 @@ public class ForecastService : IForecastService
     /// <param name="departmentRepository">Репозиторий отделов.</param>
     /// <param name="currentUser">Контекст текущего пользователя.</param>
     /// <param name="logger">Логгер.</param>
-    public ForecastService(
-        IPurchaseHistoryProvider historyProvider,
+    public ForecastService(IPurchaseHistoryProvider historyProvider,
         IForecastProvider forecastProvider,
         IProductRepository productRepository,
         IDepartmentRepository departmentRepository,
@@ -63,8 +62,8 @@ public class ForecastService : IForecastService
                                                $"товар не найден. ProductId: {productId}.");
             }
 
-            DepartmentEntity? department = await _departmentRepository
-                .GetDepartmentByIdAsync(_currentUser.DepartmentId, cancellationToken);
+            DepartmentEntity? department = await _departmentRepository.GetDepartmentByIdAsync(
+                _currentUser.DepartmentId, cancellationToken);
 
             if (department is null)
             {
@@ -72,18 +71,22 @@ public class ForecastService : IForecastService
                                                $"отдел не найден. DepartmentId: {_currentUser.DepartmentId}.");
             }
 
-            IReadOnlyList<PurchaseHistoryPoint> points = await _historyProvider
-                .GetSeriesAsync(department.Code, product.Code, cancellationToken);
+            IReadOnlyList<PurchaseHistoryPoint> points = await _historyProvider.GetHistoryAsync(department.Code,
+                product.Code, cancellationToken);
 
             if (points.Count < _forecastProvider.MinimumObservations)
             {
-                throw new InvalidOperationException("Ошибка при построении прогноза: " +
+                throw new InvalidOperationException(
+                    $"Ошибка при построении прогноза: " +
                     $"недостаточно исторических данных. DepartmentCode: {department.Code}. " +
                     $"ProductCode: {product.Code}. Observations: {points.Count}. " +
                     $"Required: {_forecastProvider.MinimumObservations}.");
             }
 
-            int quantity = await _forecastProvider.PredictNextMonthQuantityAsync(points, cancellationToken);
+            int quantity = await _forecastProvider.GetPredictNextMonthAsync(points, cancellationToken);
+
+            // PurchaseHistoryPoint lastPoint = points.OrderBy(p => p.Year).ThenBy(p => p.Month).Last();
+            // DateOnly nextMonth = new DateOnly(lastPoint.Year, lastPoint.Month, 1).AddMonths(1);
 
             DateTime nextMonth = DateTime.UtcNow.AddMonths(1);
 
@@ -111,6 +114,7 @@ public class ForecastService : IForecastService
 
             return result;
         }
+
         catch (Exception ex)
         {
             _logger.LogError(ex, ex.Message);

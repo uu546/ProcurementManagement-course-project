@@ -51,10 +51,10 @@ export class ForecastService {
     this.insufficientSubject.next(false);
   }
 
-  loadBacktest(holdout = 3): void {
+  loadBacktest(tailLength = 3): void {
     this.backtestLoadingSubject.next(true);
     this.backtestErrorSubject.next(null);
-    const params = new HttpParams().set('holdout', holdout);
+    const params = new HttpParams().set('tailLength', tailLength);
 
     this.http.get<BacktestOutput>(`${environment.apiBaseUrl}/api/forecast/backtest`, { params }).subscribe({
       next: (backtest) => {
@@ -62,6 +62,7 @@ export class ForecastService {
         this.backtestLoadingSubject.next(false);
       },
       error: (err: ApiError) => {
+        this.backtestSubject.next(null);
         this.backtestErrorSubject.next(err.message);
         this.backtestLoadingSubject.next(false);
       },

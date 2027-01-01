@@ -48,11 +48,13 @@ public class PurchaseHistoryProvider : IPurchaseHistoryProvider
 
                 return _cache;
             }
+
             finally
             {
                 _gate.Release();
             }
         }
+
         catch (Exception ex)
         {
             _logger.LogError(ex, ex.Message);
@@ -62,7 +64,7 @@ public class PurchaseHistoryProvider : IPurchaseHistoryProvider
     }
 
     /// <inheritdoc />
-    public async Task<IReadOnlyList<PurchaseHistoryPoint>> GetSeriesAsync(string departmentCode, string productCode,
+    public async Task<IReadOnlyList<PurchaseHistoryPoint>> GetHistoryAsync(string departmentCode, string productCode,
         CancellationToken cancellationToken = default)
     {
         IReadOnlyList<PurchaseHistorySeries> all = await GetAllSeriesAsync(cancellationToken);
@@ -143,7 +145,14 @@ public class PurchaseHistoryProvider : IPurchaseHistoryProvider
                 series[(departmentCode, productCode)] = points;
             }
 
-            points.Add(new PurchaseHistoryPoint(year, month, quantity));
+            PurchaseHistoryPoint temp = new PurchaseHistoryPoint
+            {
+                Year = year,
+                Month = month,
+                Quantity = quantity,
+            };
+
+            points.Add(temp);
         }
 
         List<PurchaseHistorySeries> result = series
@@ -151,7 +160,8 @@ public class PurchaseHistoryProvider : IPurchaseHistoryProvider
                 pair.Key.Department,
                 pair.Key.Product,
                 pair.Value.OrderBy(p => p.Year).ThenBy(p => p.Month).ToList()))
-            .OrderBy(s => s.DepartmentCode).ThenBy(s => s.ProductCode)
+            .OrderBy(s => s.DepartmentCode, StringComparer.Ordinal)
+            .ThenBy(s => s.ProductCode, StringComparer.Ordinal)
             .ToList();
 
         return result;

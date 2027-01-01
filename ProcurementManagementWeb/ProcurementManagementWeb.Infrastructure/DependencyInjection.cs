@@ -35,10 +35,7 @@ public static class DependencyInjection
     {
         string? connectionString = configuration.GetConnectionString("DefaultConnection");
 
-        services.AddDbContext<ApplicationDbContext>(options =>
-        {
-            options.UseNpgsql(connectionString);
-        });
+        services.AddDbContext<ApplicationDbContext>(options => { options.UseNpgsql(connectionString); });
 
         services.AddValidatorsFromAssembly(typeof(DependencyInjection).Assembly);
 
@@ -73,12 +70,13 @@ public static class DependencyInjection
     /// <param name="configuration">Конфигурация приложения.</param>
     private static void MlInit(IServiceCollection services, IConfiguration configuration)
     {
-        services.Configure<MlOptions>(configuration.GetSection("Ml"));
-        services.Configure<SsaOptions>(configuration.GetSection("Ml:Ssa"));
+        services.Configure<MlOptions>(configuration.GetSection("Ml:HistoryCsvPath"));
+        services.Configure<HoltWintersOptions>(configuration.GetSection("Ml:HoltWinters"));
 
         services.AddSingleton<IPurchaseHistoryProvider, PurchaseHistoryProvider>();
-        services.AddSingleton<IForecastProvider, ForecastProvider>();
-        services.AddSingleton<IForecastBacktester, ForecastBacktester>();
+        services.AddSingleton<IForecastProvider, ExponentialSmoothingForecastProvider>();
+        services.AddSingleton<IForecastProvider, HoltWintersForecastProvider>();
+        services.AddSingleton<IForecastBacktester, HoltWintersForecastProvider>();
     }
 
     /// <summary>
@@ -120,31 +118,30 @@ public static class DependencyInjection
     private static void AuthenticationInit(IServiceCollection services, IConfiguration configuration)
     {
         services.AddAuthentication(options =>
-        {
-            options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
-            options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
-        })
-           .AddJwtBearer(options =>
-           {
-               options.TokenValidationParameters = new TokenValidationParameters
-               {
-                   ValidateIssuer = true,
-                   ValidateAudience = true,
-                   ValidateLifetime = true,
-                   ValidateIssuerSigningKey = true,
-                   ValidIssuer = configuration["Jwt:Issuer"]!,
-                   ValidAudience = configuration["Jwt:Audience"]!,
-                   IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(
-                       configuration["Jwt:SecretKey"]!)),
-                   ClockSkew = TimeSpan.Zero,
-
-               };
-           });
+            {
+                options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+                options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+            })
+            .AddJwtBearer(options =>
+            {
+                options.TokenValidationParameters = new TokenValidationParameters
+                {
+                    ValidateIssuer = true,
+                    ValidateAudience = true,
+                    ValidateLifetime = true,
+                    ValidateIssuerSigningKey = true,
+                    ValidIssuer = configuration["Jwt:Issuer"]!,
+                    ValidAudience = configuration["Jwt:Audience"]!,
+                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(
+                        configuration["Jwt:SecretKey"]!)),
+                    ClockSkew = TimeSpan.Zero,
+                };
+            });
 
         // Настройка авторизации
         services.AddAuthorization(options => options.DefaultPolicy =
             new AuthorizationPolicyBuilder
-                (JwtBearerDefaults.AuthenticationScheme)
+                    (JwtBearerDefaults.AuthenticationScheme)
                 .RequireAuthenticatedUser()
                 .Build());
     }

@@ -3,7 +3,7 @@ using ProcurementManagementWeb.Application.Models.Ml;
 namespace ProcurementManagementWeb.Application.Interfaces.Services;
 
 /// <summary>
-/// Интерфейс провайдера ML-прогноза.
+/// Интерфейс провайдера ML-прогноза потребностей в закупках.
 /// </summary>
 public interface IForecastProvider
 {
@@ -17,7 +17,7 @@ public interface IForecastProvider
     /// </summary>
     /// <param name="points">Точки ряда, упорядоченные по году и месяцу.</param>
     /// <param name="cancellationToken">Токен отмены.</param>
-    /// <returns>Целое неотрицательное количество.</returns>
-    Task<int> PredictNextMonthQuantityAsync(IReadOnlyList<PurchaseHistoryPoint> points,
+    /// <returns>Неотрицательные прогнозные значения без округления.</returns>
+    Task<int> GetPredictNextMonthAsync(IReadOnlyList<PurchaseHistoryPoint> points,
         CancellationToken cancellationToken = default);
 }

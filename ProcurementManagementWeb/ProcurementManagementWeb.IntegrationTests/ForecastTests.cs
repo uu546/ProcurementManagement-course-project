@@ -37,7 +37,7 @@ public class ForecastTests : IntegrationTestBase
 
         ForecastOutput output = (await ok.Content.ReadFromJsonAsync<ForecastOutput>())!;
 
-        Assert.Equal(24, output.History.Count);
+        Assert.Equal(48, output.History.Count);
         Assert.Equal(output.ForecastQuantity * sofaPrice, output.EstimatedCost);
         Assert.Equal(DateTime.UtcNow.AddMonths(1).Month, output.ForecastMonth);
     }
