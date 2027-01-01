@@ -62,6 +62,7 @@ export class ForecastService {
         this.backtestLoadingSubject.next(false);
       },
       error: (err: ApiError) => {
+        this.backtestSubject.next(null);
         this.backtestErrorSubject.next(err.message);
         this.backtestLoadingSubject.next(false);
       },
