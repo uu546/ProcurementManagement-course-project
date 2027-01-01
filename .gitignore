@@ -447,3 +447,6 @@ Thumbs.db
 desktop.ini
 
 .idea
+tools/MlDataGen/MlDataGen.slnx
+tools/MlDataGen/MlDataGen/MlDataGen.csproj
+tools/MlDataGen/MlDataGen/Program.cs
