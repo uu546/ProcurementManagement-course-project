@@ -24,13 +24,13 @@ export class ProductCardComponent {
   readonly remove = output<ProductOutput>();
 
   /** Признак ошибки загрузки изображения. */
-  private readonly imageFailed = signal(false);
+  private readonly _imageFailed = signal(false);
 
   /** URL изображения товара или заглушки. */
   protected readonly imageSrc = computed(() => {
     const imageUrl = this.product().imageUrl;
 
-    return !imageUrl || this.imageFailed()
+    return !imageUrl || this._imageFailed()
       ? `${environment.apiBaseUrl}/images/default-image.png`
       : `${environment.apiBaseUrl}${imageUrl}`;
   });
@@ -38,13 +38,13 @@ export class ProductCardComponent {
   constructor() {
     effect(() => {
       this.product();
-      this.imageFailed.set(false);
+      this._imageFailed.set(false);
     });
   }
 
   /** Обработчик ошибки загрузки изображения. */
   protected onImageError(): void {
-    this.imageFailed.set(true);
+    this._imageFailed.set(true);
   }
 
   /** Обработчик запроса редактирования. */

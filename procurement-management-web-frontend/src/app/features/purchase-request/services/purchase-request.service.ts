@@ -11,71 +11,71 @@ import { PurchaseRequestStatus } from '../models/purchase-request-status';
 @Injectable({ providedIn: 'root' })
 export class PurchaseRequestService {
   /** HTTP-клиент. */
-  private readonly http = inject(HttpClient);
+  private readonly _http = inject(HttpClient);
 
   /** Источник списка заявок отдела. */
-  private readonly requestsSubject = new BehaviorSubject<PurchaseRequestOutput[]>([]);
+  private readonly _requestsSubject$ = new BehaviorSubject<PurchaseRequestOutput[]>([]);
 
   /** Источник признака загрузки списка. */
-  private readonly loadingSubject = new BehaviorSubject<boolean>(false);
+  private readonly _loadingSubject$ = new BehaviorSubject<boolean>(false);
 
   /** Источник текста ошибки загрузки списка. */
-  private readonly errorSubject = new BehaviorSubject<string | null>(null);
+  private readonly _errorSubject$ = new BehaviorSubject<string | null>(null);
 
   /** Номер последнего запроса списка для игнорирования устаревших ответов. */
-  private requestsLoadId = 0;
+  private _requestsLoadId = 0;
 
   /** Источник текущей заявки. */
-  private readonly requestSubject = new BehaviorSubject<PurchaseRequestOutput | null>(null);
+  private readonly _requestSubject$ = new BehaviorSubject<PurchaseRequestOutput | null>(null);
 
   /** Источник признака загрузки заявки. */
-  private readonly requestLoadingSubject = new BehaviorSubject<boolean>(false);
+  private readonly _requestLoadingSubject$ = new BehaviorSubject<boolean>(false);
 
   /** Источник текста ошибки загрузки заявки. */
-  private readonly requestErrorSubject = new BehaviorSubject<string | null>(null);
+  private readonly _requestErrorSubject$ = new BehaviorSubject<string | null>(null);
 
   /** Поток списка заявок отдела. */
-  readonly requests$ = this.requestsSubject.asObservable();
+  readonly requests$ = this._requestsSubject$.asObservable();
 
   /** Поток признака загрузки списка. */
-  readonly loading$ = this.loadingSubject.asObservable();
+  readonly loading$ = this._loadingSubject$.asObservable();
 
   /** Поток текста ошибки загрузки списка. */
-  readonly error$ = this.errorSubject.asObservable();
+  readonly error$ = this._errorSubject$.asObservable();
 
   /** Поток текущей заявки. */
-  readonly request$ = this.requestSubject.asObservable();
+  readonly request$ = this._requestSubject$.asObservable();
 
   /** Поток признака загрузки заявки. */
-  readonly requestLoading$ = this.requestLoadingSubject.asObservable();
+  readonly requestLoading$ = this._requestLoadingSubject$.asObservable();
 
   /** Поток текста ошибки загрузки заявки. */
-  readonly requestError$ = this.requestErrorSubject.asObservable();
+  readonly requestError$ = this._requestErrorSubject$.asObservable();
 
   /**
    * Метод получает заявки своего отдела с опциональным фильтром по статусу.
    * @param status Статус согласования или null.
    */
   loadRequests(status: PurchaseRequestStatus | null = null): void {
-    const loadId = ++this.requestsLoadId;
-    this.loadingSubject.next(true);
-    this.errorSubject.next(null);
+    const loadId = ++this._requestsLoadId;
+    this._loadingSubject$.next(true);
+    this._errorSubject$.next(null);
 
     const params = status ? new HttpParams().set('status', status) : new HttpParams();
 
-    this.http.get<PurchaseRequestOutput[]>(`${environment.apiBaseUrl}/api/purchase-request`, { params }).subscribe({
+    this._http.get<PurchaseRequestOutput[]>(`${environment.apiBaseUrl}/api/purchase-request`, { params }).subscribe({
       next: (requests) => {
-        if (loadId !== this.requestsLoadId) return;
+        if (loadId !== this._requestsLoadId) return;
 
-        this.requestsSubject.next(requests);
-        this.loadingSubject.next(false);
+        this._requestsSubject$.next(requests);
+        this._loadingSubject$.next(false);
       },
       error: (err: unknown) => {
-        if (loadId !== this.requestsLoadId) return;
+        if (loadId !== this._requestsLoadId) return;
 
-        this.errorSubject.next(mapHttpError(err).message);
-        this.requestsSubject.next([]);
-        this.loadingSubject.next(false);
+        this._errorSubject$.next(mapHttpError(err).message);
+        this._requestsSubject$.next([]);
+        this._loadingSubject$.next(false);
       },
     });
   }
@@ -85,28 +85,28 @@ export class PurchaseRequestService {
    * @param purchaseRequestId Id заявки.
    */
   loadRequest(purchaseRequestId: number): void {
-    this.requestLoadingSubject.next(true);
-    this.requestErrorSubject.next(null);
+    this._requestLoadingSubject$.next(true);
+    this._requestErrorSubject$.next(null);
 
-    this.http
+    this._http
       .get<PurchaseRequestOutput>(`${environment.apiBaseUrl}/api/purchase-request/${purchaseRequestId}`)
       .subscribe({
         next: (request) => {
-          this.requestSubject.next(request);
-          this.requestLoadingSubject.next(false);
+          this._requestSubject$.next(request);
+          this._requestLoadingSubject$.next(false);
         },
         error: (err: unknown) => {
-          this.requestErrorSubject.next(mapHttpError(err).message);
-          this.requestSubject.next(null);
-          this.requestLoadingSubject.next(false);
+          this._requestErrorSubject$.next(mapHttpError(err).message);
+          this._requestSubject$.next(null);
+          this._requestLoadingSubject$.next(false);
         },
       });
   }
 
   /** Метод очищает текущую заявку. */
   clearRequest(): void {
-    this.requestSubject.next(null);
-    this.requestErrorSubject.next(null);
+    this._requestSubject$.next(null);
+    this._requestErrorSubject$.next(null);
   }
 
   /**
@@ -115,7 +115,7 @@ export class PurchaseRequestService {
    * @returns Поток результата операции.
    */
   createRequest(input: CreatePurchaseRequestInput): Observable<void> {
-    return this.http.post<void>(`${environment.apiBaseUrl}/api/purchase-request`, input).pipe(
+    return this._http.post<void>(`${environment.apiBaseUrl}/api/purchase-request`, input).pipe(
       tap(() => this.loadRequests()),
       catchError((e) => throwError(() => mapHttpError(e))),
     );

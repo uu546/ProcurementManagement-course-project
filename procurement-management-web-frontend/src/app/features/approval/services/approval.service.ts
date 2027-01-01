@@ -9,25 +9,25 @@ import { RejectPurchaseRequestInput } from '../models/reject-purchase-request-in
 @Injectable({ providedIn: 'root' })
 export class ApprovalService {
   /** HTTP-клиент для отправки решений API. */
-  private readonly http = inject(HttpClient);
+  private readonly _http = inject(HttpClient);
 
   /** Id заявки, которая в данный момент обрабатывается. */
-  private readonly decidingSubject = new BehaviorSubject<number | null>(null);
+  private readonly _decidingSubject$ = new BehaviorSubject<number | null>(null);
 
   /** Источник текста последней ошибки согласования. */
-  private readonly errorSubject = new BehaviorSubject<string | null>(null);
+  private readonly _errorSubject$ = new BehaviorSubject<string | null>(null);
 
   /** Источник уведомления о результате последнего решения. */
-  private readonly noticeSubject = new BehaviorSubject<string | null>(null);
+  private readonly _noticeSubject$ = new BehaviorSubject<string | null>(null);
 
   /** Поток Id обрабатываемой заявки. */
-  readonly deciding$ = this.decidingSubject.asObservable();
+  readonly deciding$ = this._decidingSubject$.asObservable();
 
   /** Поток текста ошибки согласования. */
-  readonly error$ = this.errorSubject.asObservable();
+  readonly error$ = this._errorSubject$.asObservable();
 
   /** Поток уведомления о результате согласования. */
-  readonly notice$ = this.noticeSubject.asObservable();
+  readonly notice$ = this._noticeSubject$.asObservable();
 
   /**
    * Метод согласует заявку и публикует уведомление о результате.
@@ -35,16 +35,16 @@ export class ApprovalService {
    * @returns Поток результата операции.
    */
   approvePurchaseRequest(purchaseRequestId: number): Observable<void> {
-    this.decidingSubject.next(purchaseRequestId);
-    this.errorSubject.next(null);
-    this.noticeSubject.next(null);
+    this._decidingSubject$.next(purchaseRequestId);
+    this._errorSubject$.next(null);
+    this._noticeSubject$.next(null);
 
-    return this.http.post<void>(`${environment.apiBaseUrl}/api/approval/${purchaseRequestId}/approve`, {}).pipe(
-      tap(() => this.noticeSubject.next(`Заявка №${purchaseRequestId} согласована.`)),
-      finalize(() => this.decidingSubject.next(null)),
+    return this._http.post<void>(`${environment.apiBaseUrl}/api/approval/${purchaseRequestId}/approve`, {}).pipe(
+      tap(() => this._noticeSubject$.next(`Заявка №${purchaseRequestId} согласована.`)),
+      finalize(() => this._decidingSubject$.next(null)),
       catchError((e) => {
         const error = mapHttpError(e);
-        this.errorSubject.next(error.message);
+        this._errorSubject$.next(error.message);
         return throwError(() => error);
       }),
     );
@@ -57,16 +57,16 @@ export class ApprovalService {
    * @returns Поток результата операции.
    */
   rejectPurchaseRequest(purchaseRequestId: number, input: RejectPurchaseRequestInput): Observable<void> {
-    this.decidingSubject.next(purchaseRequestId);
-    this.errorSubject.next(null);
-    this.noticeSubject.next(null);
+    this._decidingSubject$.next(purchaseRequestId);
+    this._errorSubject$.next(null);
+    this._noticeSubject$.next(null);
 
-    return this.http.post<void>(`${environment.apiBaseUrl}/api/approval/${purchaseRequestId}/reject`, input).pipe(
-      tap(() => this.noticeSubject.next(`Заявка №${purchaseRequestId} отклонена.`)),
-      finalize(() => this.decidingSubject.next(null)),
+    return this._http.post<void>(`${environment.apiBaseUrl}/api/approval/${purchaseRequestId}/reject`, input).pipe(
+      tap(() => this._noticeSubject$.next(`Заявка №${purchaseRequestId} отклонена.`)),
+      finalize(() => this._decidingSubject$.next(null)),
       catchError((e) => {
         const error = mapHttpError(e);
-        this.errorSubject.next(error.message);
+        this._errorSubject$.next(error.message);
         return throwError(() => error);
       }),
     );
@@ -74,7 +74,7 @@ export class ApprovalService {
 
   /** Метод очищает ошибку и уведомление о результате решения. */
   clearFeedback(): void {
-    this.errorSubject.next(null);
-    this.noticeSubject.next(null);
+    this._errorSubject$.next(null);
+    this._noticeSubject$.next(null);
   }
 }

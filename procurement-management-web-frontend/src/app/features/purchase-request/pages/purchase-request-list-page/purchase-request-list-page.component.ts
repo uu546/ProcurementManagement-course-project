@@ -15,25 +15,25 @@ import { PurchaseRequestService } from '../../services/purchase-request.service'
 })
 export class PurchaseRequestListPageComponent {
   /** Сервис заявок на закупку. */
-  private readonly purchaseRequestService = inject(PurchaseRequestService);
+  private readonly _purchaseRequestService = inject(PurchaseRequestService);
 
   /** Сервис аутентификации. */
-  private readonly auth = inject(AuthService);
+  private readonly _auth = inject(AuthService);
 
   /** Список заявок как сигнал компонента. */
-  protected readonly requests = toSignal(this.purchaseRequestService.requests$, { initialValue: [] });
+  protected readonly requests = toSignal(this._purchaseRequestService.requests$, { initialValue: [] });
 
   /** Признак загрузки как сигнал компонента. */
-  protected readonly loading = toSignal(this.purchaseRequestService.loading$, { initialValue: false });
+  protected readonly loading = toSignal(this._purchaseRequestService.loading$, { initialValue: false });
 
   /** Ошибка загрузки как сигнал компонента. */
-  protected readonly error = toSignal(this.purchaseRequestService.error$, { initialValue: null });
+  protected readonly error = toSignal(this._purchaseRequestService.error$, { initialValue: null });
 
   /** Сессия пользователя как сигнал компонента. */
-  private readonly session = toSignal(this.auth.session$, { initialValue: this.auth.getSession() });
+  private readonly _session$ = toSignal(this._auth.session$, { initialValue: this._auth.getSession() });
 
   /** Признак роли сотрудника: создание заявок доступно только сотрудникам. */
-  protected readonly canCreate = computed(() => this.session()?.roles.includes('Employee') ?? false);
+  protected readonly canCreate = computed(() => this._session$()?.roles.includes('Employee') ?? false);
 
   /** Активный фильтр по статусу. */
   protected readonly status = signal<PurchaseRequestStatus | null>(null);
@@ -54,7 +54,7 @@ export class PurchaseRequestListPageComponent {
   });
 
   constructor() {
-    this.purchaseRequestService.loadRequests();
+    this._purchaseRequestService.loadRequests();
   }
 
   /**
@@ -63,7 +63,7 @@ export class PurchaseRequestListPageComponent {
    */
   protected onFilter(status: PurchaseRequestStatus | null): void {
     this.status.set(status);
-    this.purchaseRequestService.loadRequests(status);
+    this._purchaseRequestService.loadRequests(status);
   }
 
   /**
@@ -76,6 +76,6 @@ export class PurchaseRequestListPageComponent {
 
   /** Обработчик перезагрузки списка. */
   protected onReload(): void {
-    this.purchaseRequestService.loadRequests(this.status());
+    this._purchaseRequestService.loadRequests(this.status());
   }
 }

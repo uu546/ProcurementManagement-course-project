@@ -74,11 +74,11 @@ export class PurchaseRequestFormComponent {
   );
 
   /** Снимок значений формы для пересчёта итога. */
-  private readonly formValue = toSignal(this.form.valueChanges, { initialValue: null });
+  private readonly _formValue$ = toSignal(this.form.valueChanges, { initialValue: null });
 
   /** Итоговая сумма заявки по текущим значениям формы. */
   protected readonly totalAmount = computed(() => {
-    this.formValue();
+    this._formValue$();
 
     const sum = this.items.controls.reduce(
       (sum, item) => sum + item.controls.quantity.value * item.controls.productUnitPrice.value,

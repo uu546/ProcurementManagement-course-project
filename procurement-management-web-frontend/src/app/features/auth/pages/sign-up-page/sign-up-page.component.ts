@@ -18,13 +18,13 @@ import { switchMap } from 'rxjs';
 })
 export class SignUpPageComponent {
   /** HTTP-клиент для справочника подразделений. */
-  private readonly http = inject(HttpClient);
+  private readonly _http = inject(HttpClient);
 
   /** Сервис аутентификации. */
-  private readonly auth = inject(AuthService);
+  private readonly _auth = inject(AuthService);
 
   /** Роутер приложения. */
-  private readonly router = inject(Router);
+  private readonly _router = inject(Router);
 
   /** Справочник подразделений. */
   protected readonly departments = signal<DepartmentLookup[]>([]);
@@ -36,7 +36,7 @@ export class SignUpPageComponent {
   protected readonly error = signal<string | null>(null);
 
   constructor() {
-    this.http.get<DepartmentLookup[]>(`${environment.apiBaseUrl}/api/department/`).subscribe({
+    this._http.get<DepartmentLookup[]>(`${environment.apiBaseUrl}/api/department/`).subscribe({
       next: (list) => this.departments.set(list),
       error: () => this.departments.set([]),
     });
@@ -50,11 +50,11 @@ export class SignUpPageComponent {
     this.loading.set(true);
     this.error.set(null);
 
-    this.auth
+    this._auth
       .signUp(value)
-      .pipe(switchMap(() => this.auth.signIn({ email: value.email, password: value.password })))
+      .pipe(switchMap(() => this._auth.signIn({ email: value.email, password: value.password })))
       .subscribe({
-        next: () => this.router.navigate(['/overview']),
+        next: () => this._router.navigate(['/overview']),
         error: (err: ApiError) => {
           this.error.set(err.message);
           this.loading.set(false);

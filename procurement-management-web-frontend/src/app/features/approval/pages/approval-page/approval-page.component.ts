@@ -18,31 +18,31 @@ import { ApprovalService } from '../../services/approval.service';
 })
 export class ApprovalPageComponent {
   /** Сервис отправки решений по заявкам. */
-  private readonly approvalService = inject(ApprovalService);
+  private readonly _approvalService = inject(ApprovalService);
 
   /** Сервис загрузки списка заявок. */
-  private readonly purchaseRequestService = inject(PurchaseRequestService);
+  private readonly _purchaseRequestService = inject(PurchaseRequestService);
 
   /** Список заявок текущего отдела. */
-  protected readonly requests = toSignal(this.purchaseRequestService.requests$, { initialValue: [] });
+  protected readonly requests = toSignal(this._purchaseRequestService.requests$, { initialValue: [] });
 
   /** Признак загрузки списка заявок. */
-  protected readonly loading = toSignal(this.purchaseRequestService.loading$, { initialValue: false });
+  protected readonly loading = toSignal(this._purchaseRequestService.loading$, { initialValue: false });
 
   /** Ошибка загрузки списка заявок. */
-  protected readonly listError = toSignal(this.purchaseRequestService.error$, { initialValue: null });
+  protected readonly listError = toSignal(this._purchaseRequestService.error$, { initialValue: null });
 
   /** Id заявки, для которой отправляется решение. */
-  protected readonly decidingId = toSignal(this.approvalService.deciding$, { initialValue: null });
+  protected readonly decidingId = toSignal(this._approvalService.deciding$, { initialValue: null });
 
   /** Признак отправки решения по любой заявке. */
   protected readonly decisionInProgress = computed(() => this.decidingId() !== null);
 
   /** Ошибка отправки решения. */
-  protected readonly decisionError = toSignal(this.approvalService.error$, { initialValue: null });
+  protected readonly decisionError = toSignal(this._approvalService.error$, { initialValue: null });
 
   /** Уведомление об успешном решении. */
-  protected readonly notice = toSignal(this.approvalService.notice$, { initialValue: null });
+  protected readonly notice = toSignal(this._approvalService.notice$, { initialValue: null });
 
   /** Выбранный статус для фильтрации очереди. */
   protected readonly status = signal<PurchaseRequestStatus>('PendingApproval');
@@ -68,9 +68,9 @@ export class ApprovalPageComponent {
   });
 
   constructor() {
-    this.approvalService.clearFeedback();
+    this._approvalService.clearFeedback();
     // При открытии страницы показываем заявки, ожидающие решения менеджера.
-    this.purchaseRequestService.loadRequests('PendingApproval');
+    this._purchaseRequestService.loadRequests('PendingApproval');
   }
 
   /**
@@ -80,8 +80,8 @@ export class ApprovalPageComponent {
   protected onTab(status: PurchaseRequestStatus): void {
     this.status.set(status);
     this.rejectingId.set(null);
-    this.approvalService.clearFeedback();
-    this.purchaseRequestService.loadRequests(status);
+    this._approvalService.clearFeedback();
+    this._purchaseRequestService.loadRequests(status);
   }
 
   /**
@@ -94,7 +94,7 @@ export class ApprovalPageComponent {
 
   /** Метод повторно загружает заявки с текущим статусным фильтром. */
   protected onReload(): void {
-    this.purchaseRequestService.loadRequests(this.status());
+    this._purchaseRequestService.loadRequests(this.status());
   }
 
   /**
@@ -105,8 +105,8 @@ export class ApprovalPageComponent {
     if (this.decisionInProgress()) return;
 
     this.rejectingId.set(null);
-    this.approvalService.approvePurchaseRequest(request.id).subscribe({
-      next: () => this.purchaseRequestService.loadRequests(this.status()),
+    this._approvalService.approvePurchaseRequest(request.id).subscribe({
+      next: () => this._purchaseRequestService.loadRequests(this.status()),
       error: (err: ApiError) => this.reloadOnConflict(err),
     });
   }
@@ -118,14 +118,14 @@ export class ApprovalPageComponent {
   protected onRejectStart(request: PurchaseRequestOutput): void {
     if (this.decisionInProgress()) return;
 
-    this.approvalService.clearFeedback();
+    this._approvalService.clearFeedback();
     this.rejectingId.set(request.id);
   }
 
   /** Метод закрывает форму отклонения без отправки решения. */
   protected onRejectCancel(): void {
     this.rejectingId.set(null);
-    this.approvalService.clearFeedback();
+    this._approvalService.clearFeedback();
   }
 
   /**
@@ -138,10 +138,10 @@ export class ApprovalPageComponent {
     const purchaseRequestId = this.rejectingId();
     if (purchaseRequestId === null) return;
 
-    this.approvalService.rejectPurchaseRequest(purchaseRequestId, { comment: value.comment }).subscribe({
+    this._approvalService.rejectPurchaseRequest(purchaseRequestId, { comment: value.comment }).subscribe({
       next: () => {
         this.rejectingId.set(null);
-        this.purchaseRequestService.loadRequests(this.status());
+        this._purchaseRequestService.loadRequests(this.status());
       },
       error: (err: ApiError) => this.reloadOnConflict(err),
     });
@@ -154,7 +154,7 @@ export class ApprovalPageComponent {
   private reloadOnConflict(err: ApiError): void {
     if (err.status === 409 || err.message.includes('уже рассмотрена')) {
       this.rejectingId.set(null);
-      this.purchaseRequestService.loadRequests(this.status());
+      this._purchaseRequestService.loadRequests(this.status());
     }
   }
 }

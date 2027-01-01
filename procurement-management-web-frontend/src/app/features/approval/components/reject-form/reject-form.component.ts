@@ -51,10 +51,10 @@ export class RejectFormComponent {
   });
 
   /** Источник изменения комментария для вычисления его длины. */
-  private readonly formValue = toSignal(this.form.controls.comment.valueChanges, { initialValue: '' });
+  private readonly _formValue$ = toSignal(this.form.controls.comment.valueChanges, { initialValue: '' });
 
   /** Длина комментария без пробелов по краям. */
-  protected readonly commentLength = computed(() => this.formValue().trim().length);
+  protected readonly commentLength = computed(() => this._formValue$().trim().length);
 
   /** Метод проверяет форму и отправляет комментарий родительскому компоненту. */
   protected onSubmit(): void {

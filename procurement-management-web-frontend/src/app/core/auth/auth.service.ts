@@ -15,29 +15,29 @@ import { TokenOutput } from './models/token-output';
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   /** HTTP-клиент. */
-  private readonly http = inject(HttpClient);
+  private readonly _http = inject(HttpClient);
 
   /** Хранилище сессии. */
-  private readonly storage = inject(TokenStorage);
+  private readonly _storage = inject(TokenStorage);
 
   /** Роутер приложения. */
-  private readonly router = inject(Router);
+  private readonly _router = inject(Router);
 
   /** Источник состояния сессии. */
-  private readonly sessionSubject = new BehaviorSubject<Session | null>(this.storage.read());
+  private readonly _sessionSubject$ = new BehaviorSubject<Session | null>(this._storage.read());
 
   /** Общий in-flight refresh для параллельных 401. */
-  private refreshInFlight: Promise<Session> | null = null;
+  private _refreshInFlight: Promise<Session> | null = null;
 
   /** Поток сессии для подписки компонентами. */
-  readonly session$ = this.sessionSubject.asObservable();
+  readonly session$ = this._sessionSubject$.asObservable();
 
   /**
    * Метод получает текущую сессию синхронно.
    * @returns Сессия или null.
    */
   getSession(): Session | null {
-    return this.sessionSubject.value;
+    return this._sessionSubject$.value;
   }
 
   /**
@@ -45,7 +45,7 @@ export class AuthService {
    * @returns Признак авторизации.
    */
   isAuthenticated(): boolean {
-    return this.sessionSubject.value !== null;
+    return this._sessionSubject$.value !== null;
   }
 
   /**
@@ -54,7 +54,7 @@ export class AuthService {
    * @returns Признак наличия роли.
    */
   hasRole(role: string): boolean {
-    return this.sessionSubject.value?.roles.includes(role) ?? false;
+    return this._sessionSubject$.value?.roles.includes(role) ?? false;
   }
 
   /**
@@ -63,7 +63,7 @@ export class AuthService {
    * @returns Поток сессии.
    */
   signIn(input: SignInInput): Observable<Session> {
-    return this.http.post<TokenOutput>(`${environment.apiBaseUrl}/api/account/signin`, input).pipe(
+    return this._http.post<TokenOutput>(`${environment.apiBaseUrl}/api/account/signin`, input).pipe(
       map((tokens) => this.toSession(tokens)),
       tap((session) => this.persist(session)),
       catchError((e) => throwError(() => mapHttpError(e))),
@@ -76,7 +76,7 @@ export class AuthService {
    * @returns Поток результата регистрации.
    */
   signUp(input: SignUpInput): Observable<unknown> {
-    return this.http
+    return this._http
       .post(`${environment.apiBaseUrl}/api/account/signup`, input)
       .pipe(catchError((e) => throwError(() => mapHttpError(e))));
   }
@@ -86,17 +86,17 @@ export class AuthService {
    * @returns Промис новой сессии.
    */
   refreshOnce(): Promise<Session> {
-    if (this.refreshInFlight) {
-      return this.refreshInFlight;
+    if (this._refreshInFlight) {
+      return this._refreshInFlight;
     }
 
-    const current = this.sessionSubject.value;
+    const current = this._sessionSubject$.value;
     if (!current) {
       return Promise.reject(mapHttpError({ status: 401 } as never));
     }
 
-    this.refreshInFlight = firstValueFrom(
-      this.http
+    this._refreshInFlight = firstValueFrom(
+      this._http
         .post<TokenOutput>(`${environment.apiBaseUrl}/api/account/refresh-token`, {
           accessToken: current.accessToken,
           refreshToken: current.refreshToken,
@@ -108,25 +108,25 @@ export class AuthService {
     )
       .catch((e) => {
         this.clear();
-        void this.router.navigate(['/sign-in']);
+        void this._router.navigate(['/sign-in']);
         throw mapHttpError(e);
       })
       .finally(() => {
-        this.refreshInFlight = null;
+        this._refreshInFlight = null;
       });
 
-    return this.refreshInFlight;
+    return this._refreshInFlight;
   }
 
   /** Метод отзывает refresh-токен и очищает сессию. */
   logout(): void {
-    const token = this.sessionSubject.value?.accessToken;
+    const token = this._sessionSubject$.value?.accessToken;
     if (token) {
-      this.http.post(`${environment.apiBaseUrl}/api/account/logout`, {}).subscribe({ error: () => undefined });
+      this._http.post(`${environment.apiBaseUrl}/api/account/logout`, {}).subscribe({ error: () => undefined });
     }
 
     this.clear();
-    void this.router.navigate(['/sign-in']);
+    void this._router.navigate(['/sign-in']);
   }
 
   /**
@@ -156,13 +156,13 @@ export class AuthService {
    * @param session Сессия пользователя.
    */
   private persist(session: Session): void {
-    this.sessionSubject.next(session);
-    this.storage.write(session);
+    this._sessionSubject$.next(session);
+    this._storage.write(session);
   }
 
   /** Метод очищает состояние и хранилище сессии. */
   private clear(): void {
-    this.sessionSubject.next(null);
-    this.storage.clear();
+    this._sessionSubject$.next(null);
+    this._storage.clear();
   }
 }

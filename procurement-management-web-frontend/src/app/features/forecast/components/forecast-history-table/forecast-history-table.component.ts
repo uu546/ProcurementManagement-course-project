@@ -35,7 +35,11 @@ export class ForecastHistoryTableComponent {
       ? Math.round((history.reduce((sum, point) => sum + point.quantity, 0) / history.length) * 10) / 10
       : 0;
   });
-  protected readonly minimum = computed(() => this.history().length ? Math.min(...this.history().map(p => p.quantity)) : 0);
-  protected readonly maximum = computed(() => this.history().length ? Math.max(...this.history().map(p => p.quantity)) : 0);
+  protected readonly minimum = computed(() =>
+    this.history().length ? Math.min(...this.history().map((p) => p.quantity)) : 0,
+  );
+  protected readonly maximum = computed(() =>
+    this.history().length ? Math.max(...this.history().map((p) => p.quantity)) : 0,
+  );
   protected readonly observations = computed(() => this.history().length);
 }

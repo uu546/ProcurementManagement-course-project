@@ -17,25 +17,25 @@ import { DepartmentService } from '../../services/department.service';
 })
 export class DepartmentListPageComponent {
   /** Сервис справочника подразделений. */
-  private readonly departmentService = inject(DepartmentService);
+  private readonly _departmentService = inject(DepartmentService);
 
   /** Сервис аутентификации. */
-  private readonly auth = inject(AuthService);
+  private readonly _auth = inject(AuthService);
 
   /** Список подразделений как сигнал компонента. */
-  protected readonly departments = toSignal(this.departmentService.departments$, { initialValue: [] });
+  protected readonly departments = toSignal(this._departmentService.departments$, { initialValue: [] });
 
   /** Признак загрузки как сигнал компонента. */
-  protected readonly loading = toSignal(this.departmentService.loading$, { initialValue: false });
+  protected readonly loading = toSignal(this._departmentService.loading$, { initialValue: false });
 
   /** Ошибка загрузки как сигнал компонента. */
-  protected readonly error = toSignal(this.departmentService.error$, { initialValue: null });
+  protected readonly error = toSignal(this._departmentService.error$, { initialValue: null });
 
   /** Сессия пользователя как сигнал компонента. */
-  private readonly session = toSignal(this.auth.session$, { initialValue: this.auth.getSession() });
+  private readonly _session$ = toSignal(this._auth.session$, { initialValue: this._auth.getSession() });
 
   /** Признак роли менеджера. */
-  protected readonly canManage = computed(() => this.session()?.roles.includes('DepartmentManager') ?? false);
+  protected readonly canManage = computed(() => this._session$()?.roles.includes('DepartmentManager') ?? false);
 
   /** Признак открытой формы. */
   protected readonly formOpen = signal(false);
@@ -53,7 +53,7 @@ export class DepartmentListPageComponent {
   protected readonly actionError = signal<string | null>(null);
 
   constructor() {
-    this.departmentService.loadDepartments();
+    this._departmentService.loadDepartments();
   }
 
   /** Обработчик открытия формы создания. */
@@ -92,8 +92,8 @@ export class DepartmentListPageComponent {
     this.formError.set(null);
 
     const request$ = editing
-      ? this.departmentService.updateDepartment({ departmentId: editing.id, name: value.name })
-      : this.departmentService.createDepartment(value);
+      ? this._departmentService.updateDepartment({ departmentId: editing.id, name: value.name })
+      : this._departmentService.createDepartment(value);
 
     request$.subscribe({
       next: () => {
@@ -119,7 +119,7 @@ export class DepartmentListPageComponent {
     this.actionError.set(null);
 this.formOpen.set(false);
 
-    this.departmentService.deleteDepartment(department.id).subscribe({
+    this._departmentService.deleteDepartment(department.id).subscribe({
       error: (err: ApiError) => this.actionError.set(err.message),
     });
   }

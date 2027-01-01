@@ -11,39 +11,39 @@ import { UpdateProductInput } from '../models/update-product-input';
 @Injectable({ providedIn: 'root' })
 export class ProductService {
   /** HTTP-клиент. */
-  private readonly http = inject(HttpClient);
+  private readonly _http = inject(HttpClient);
 
   /** Источник списка товаров. */
-  private readonly productsSubject = new BehaviorSubject<ProductOutput[]>([]);
+  private readonly _productsSubject$ = new BehaviorSubject<ProductOutput[]>([]);
 
   /** Источник признака загрузки. */
-  private readonly loadingSubject = new BehaviorSubject<boolean>(false);
+  private readonly _loadingSubject$ = new BehaviorSubject<boolean>(false);
 
   /** Источник текста ошибки загрузки. */
-  private readonly errorSubject = new BehaviorSubject<string | null>(null);
+  private readonly _errorSubject$ = new BehaviorSubject<string | null>(null);
 
   /** Поток списка товаров. */
-  readonly products$ = this.productsSubject.asObservable();
+  readonly products$ = this._productsSubject$.asObservable();
 
   /** Поток признака загрузки. */
-  readonly loading$ = this.loadingSubject.asObservable();
+  readonly loading$ = this._loadingSubject$.asObservable();
 
   /** Поток текста ошибки загрузки. */
-  readonly error$ = this.errorSubject.asObservable();
+  readonly error$ = this._errorSubject$.asObservable();
 
   /** Метод получает список товаров. */
   loadProducts(): void {
-    this.loadingSubject.next(true);
-    this.errorSubject.next(null);
+    this._loadingSubject$.next(true);
+    this._errorSubject$.next(null);
 
-    this.http.get<ProductOutput[]>(`${environment.apiBaseUrl}/api/product`).subscribe({
+    this._http.get<ProductOutput[]>(`${environment.apiBaseUrl}/api/product`).subscribe({
       next: (products) => {
-        this.productsSubject.next(products);
-        this.loadingSubject.next(false);
+        this._productsSubject$.next(products);
+        this._loadingSubject$.next(false);
       },
       error: (err: ApiError) => {
-        this.errorSubject.next(err.message);
-        this.loadingSubject.next(false);
+        this._errorSubject$.next(err.message);
+        this._loadingSubject$.next(false);
       },
     });
   }
@@ -54,7 +54,7 @@ export class ProductService {
    * @returns Поток результата операции.
    */
   createProduct(input: CreateProductInput): Observable<void> {
-    return this.http.post<void>(`${environment.apiBaseUrl}/api/product`, input).pipe(
+    return this._http.post<void>(`${environment.apiBaseUrl}/api/product`, input).pipe(
       tap(() => this.loadProducts()),
       catchError((e) => throwError(() => mapHttpError(e))),
     );
@@ -66,7 +66,7 @@ export class ProductService {
    * @returns Поток результата операции.
    */
   updateProduct(input: UpdateProductInput): Observable<void> {
-    return this.http.put<void>(`${environment.apiBaseUrl}/api/product`, input).pipe(
+    return this._http.put<void>(`${environment.apiBaseUrl}/api/product`, input).pipe(
       tap(() => this.loadProducts()),
       catchError((e) => throwError(() => mapHttpError(e))),
     );
@@ -78,7 +78,7 @@ export class ProductService {
    * @returns Поток результата операции.
    */
   deleteProduct(productId: number): Observable<void> {
-    return this.http.delete<void>(`${environment.apiBaseUrl}/api/product/${productId}`).pipe(
+    return this._http.delete<void>(`${environment.apiBaseUrl}/api/product/${productId}`).pipe(
       tap(() => this.loadProducts()),
       catchError((e) => throwError(() => mapHttpError(e))),
     );

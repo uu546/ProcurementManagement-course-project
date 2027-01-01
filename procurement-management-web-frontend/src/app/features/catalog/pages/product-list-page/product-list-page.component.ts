@@ -17,25 +17,25 @@ import { ProductService } from '../../services/product.service';
 })
 export class ProductListPageComponent {
   /** Сервис каталога товаров. */
-  private readonly productService = inject(ProductService);
+  private readonly _productService = inject(ProductService);
 
   /** Сервис аутентификации. */
-  private readonly auth = inject(AuthService);
+  private readonly _auth = inject(AuthService);
 
   /** Список товаров как сигнал компонента. */
-  protected readonly products = toSignal(this.productService.products$, { initialValue: [] });
+  protected readonly products = toSignal(this._productService.products$, { initialValue: [] });
 
   /** Признак загрузки как сигнал компонента. */
-  protected readonly loading = toSignal(this.productService.loading$, { initialValue: false });
+  protected readonly loading = toSignal(this._productService.loading$, { initialValue: false });
 
   /** Ошибка загрузки как сигнал компонента. */
-  protected readonly error = toSignal(this.productService.error$, { initialValue: null });
+  protected readonly error = toSignal(this._productService.error$, { initialValue: null });
 
   /** Сессия пользователя как сигнал компонента. */
-  private readonly session = toSignal(this.auth.session$, { initialValue: this.auth.getSession() });
+  private readonly _session$ = toSignal(this._auth.session$, { initialValue: this._auth.getSession() });
 
   /** Признак роли менеджера. */
-  protected readonly canManage = computed(() => this.session()?.roles.includes('DepartmentManager') ?? false);
+  protected readonly canManage = computed(() => this._session$()?.roles.includes('DepartmentManager') ?? false);
 
   /** Строка поиска. */
   protected readonly search = signal('');
@@ -66,7 +66,7 @@ export class ProductListPageComponent {
   });
 
   constructor() {
-    this.productService.loadProducts();
+    this._productService.loadProducts();
   }
 
   /**
@@ -113,13 +113,13 @@ export class ProductListPageComponent {
     this.formError.set(null);
 
     const request$ = editing
-      ? this.productService.updateProduct({
+      ? this._productService.updateProduct({
           productId: editing.id,
           name: value.name,
           price: value.price,
           imageUrl: value.imageUrl,
         })
-      : this.productService.createProduct(value);
+      : this._productService.createProduct(value);
 
     request$.subscribe({
       next: () => {
@@ -144,7 +144,7 @@ export class ProductListPageComponent {
 
     this.actionError.set(null);
 
-    this.productService.deleteProduct(product.id).subscribe({
+    this._productService.deleteProduct(product.id).subscribe({
       error: (err: ApiError) => this.actionError.set(err.message),
     });
   }

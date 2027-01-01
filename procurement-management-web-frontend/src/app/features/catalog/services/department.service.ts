@@ -11,39 +11,39 @@ import { UpdateDepartmentInput } from '../models/update-department-input';
 @Injectable({ providedIn: 'root' })
 export class DepartmentService {
   /** HTTP-клиент. */
-  private readonly http = inject(HttpClient);
+  private readonly _http = inject(HttpClient);
 
   /** Источник списка подразделений. */
-  private readonly departmentsSubject = new BehaviorSubject<DepartmentOutput[]>([]);
+  private readonly _departmentsSubject$ = new BehaviorSubject<DepartmentOutput[]>([]);
 
   /** Источник признака загрузки. */
-  private readonly loadingSubject = new BehaviorSubject<boolean>(false);
+  private readonly _loadingSubject$ = new BehaviorSubject<boolean>(false);
 
   /** Источник текста ошибки загрузки. */
-  private readonly errorSubject = new BehaviorSubject<string | null>(null);
+  private readonly _errorSubject$ = new BehaviorSubject<string | null>(null);
 
   /** Поток списка подразделений. */
-  readonly departments$ = this.departmentsSubject.asObservable();
+  readonly departments$ = this._departmentsSubject$.asObservable();
 
   /** Поток признака загрузки. */
-  readonly loading$ = this.loadingSubject.asObservable();
+  readonly loading$ = this._loadingSubject$.asObservable();
 
   /** Поток текста ошибки загрузки. */
-  readonly error$ = this.errorSubject.asObservable();
+  readonly error$ = this._errorSubject$.asObservable();
 
   /** Метод получает список подразделений. */
   loadDepartments(): void {
-    this.loadingSubject.next(true);
-    this.errorSubject.next(null);
+    this._loadingSubject$.next(true);
+    this._errorSubject$.next(null);
 
-    this.http.get<DepartmentOutput[]>(`${environment.apiBaseUrl}/api/department`).subscribe({
+    this._http.get<DepartmentOutput[]>(`${environment.apiBaseUrl}/api/department`).subscribe({
       next: (departments) => {
-        this.departmentsSubject.next(departments);
-        this.loadingSubject.next(false);
+        this._departmentsSubject$.next(departments);
+        this._loadingSubject$.next(false);
       },
       error: (err: ApiError) => {
-        this.errorSubject.next(err.message);
-        this.loadingSubject.next(false);
+        this._errorSubject$.next(err.message);
+        this._loadingSubject$.next(false);
       },
     });
   }
@@ -54,7 +54,7 @@ export class DepartmentService {
    * @returns Поток результата операции.
    */
   createDepartment(input: CreateDepartmentInput): Observable<void> {
-    return this.http.post<void>(`${environment.apiBaseUrl}/api/department`, input).pipe(
+    return this._http.post<void>(`${environment.apiBaseUrl}/api/department`, input).pipe(
       tap(() => this.loadDepartments()),
       catchError((e) => throwError(() => mapHttpError(e))),
     );
@@ -66,7 +66,7 @@ export class DepartmentService {
    * @returns Поток результата операции.
    */
   updateDepartment(input: UpdateDepartmentInput): Observable<void> {
-    return this.http.put<void>(`${environment.apiBaseUrl}/api/department`, input).pipe(
+    return this._http.put<void>(`${environment.apiBaseUrl}/api/department`, input).pipe(
       tap(() => this.loadDepartments()),
       catchError((e) => throwError(() => mapHttpError(e))),
     );
@@ -78,7 +78,7 @@ export class DepartmentService {
    * @returns Поток результата операции.
    */
   deleteDepartment(departmentId: number): Observable<void> {
-    return this.http.delete<void>(`${environment.apiBaseUrl}/api/department/${departmentId}`).pipe(
+    return this._http.delete<void>(`${environment.apiBaseUrl}/api/department/${departmentId}`).pipe(
       tap(() => this.loadDepartments()),
       catchError((e) => throwError(() => mapHttpError(e))),
     );

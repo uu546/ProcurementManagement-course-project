@@ -16,39 +16,39 @@ import { PurchaseRequestService } from '../../services/purchase-request.service'
 })
 export class PurchaseRequestDetailPageComponent {
   /** Сервис заявок на закупку. */
-  private readonly purchaseRequestService = inject(PurchaseRequestService);
+  private readonly _purchaseRequestService = inject(PurchaseRequestService);
 
   /** Сервис аутентификации. */
-  private readonly auth = inject(AuthService);
+  private readonly _auth = inject(AuthService);
 
   /** Активированный маршрут. */
-  private readonly route = inject(ActivatedRoute);
+  private readonly _route = inject(ActivatedRoute);
 
   /** Заявка как сигнал компонента. */
-  protected readonly request = toSignal(this.purchaseRequestService.request$, { initialValue: null });
+  protected readonly request = toSignal(this._purchaseRequestService.request$, { initialValue: null });
 
   /** Признак загрузки как сигнал компонента. */
-  protected readonly loading = toSignal(this.purchaseRequestService.requestLoading$, { initialValue: false });
+  protected readonly loading = toSignal(this._purchaseRequestService.requestLoading$, { initialValue: false });
 
   /** Ошибка загрузки как сигнал компонента. */
-  protected readonly error = toSignal(this.purchaseRequestService.requestError$, { initialValue: null });
+  protected readonly error = toSignal(this._purchaseRequestService.requestError$, { initialValue: null });
 
   /** Сессия пользователя как сигнал компонента. */
-  private readonly session = toSignal(this.auth.session$, { initialValue: this.auth.getSession() });
+  private readonly _session$ = toSignal(this._auth.session$, { initialValue: this._auth.getSession() });
 
   /** Признак автора заявки. */
-  protected readonly isAuthor = computed(() => this.session()?.userId === this.request()?.createdBy);
+  protected readonly isAuthor = computed(() => this._session$()?.userId === this.request()?.createdBy);
 
   /** Id заявки из маршрута. */
-  protected readonly purchaseRequestId = signal(Number(this.route.snapshot.paramMap.get('purchaseRequestId')));
+  protected readonly purchaseRequestId = signal(Number(this._route.snapshot.paramMap.get('purchaseRequestId')));
 
   constructor() {
-    this.purchaseRequestService.clearRequest();
-    this.purchaseRequestService.loadRequest(this.purchaseRequestId());
+    this._purchaseRequestService.clearRequest();
+    this._purchaseRequestService.loadRequest(this.purchaseRequestId());
   }
 
   /** Обработчик перезагрузки заявки. */
   protected onReload(): void {
-    this.purchaseRequestService.loadRequest(this.purchaseRequestId());
+    this._purchaseRequestService.loadRequest(this.purchaseRequestId());
   }
 }

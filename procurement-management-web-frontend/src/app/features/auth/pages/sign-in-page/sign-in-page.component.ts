@@ -14,10 +14,10 @@ import { SignInFormValue } from '../../models/sign-in-form-value';
 })
 export class SignInPageComponent {
   /** Сервис аутентификации. */
-  private readonly auth = inject(AuthService);
+  private readonly _auth = inject(AuthService);
 
   /** Роутер приложения. */
-  private readonly router = inject(Router);
+  private readonly _router = inject(Router);
 
   /** Признак выполнения запроса. */
   protected readonly loading = signal(false);
@@ -33,8 +33,8 @@ export class SignInPageComponent {
     this.loading.set(true);
     this.error.set(null);
 
-    this.auth.signIn(value).subscribe({
-      next: () => void this.router.navigate(['/overview']),
+    this._auth.signIn(value).subscribe({
+      next: () => void this._router.navigate(['/overview']),
       error: (err: ApiError) => {
         this.error.set(err.message);
         this.loading.set(false);

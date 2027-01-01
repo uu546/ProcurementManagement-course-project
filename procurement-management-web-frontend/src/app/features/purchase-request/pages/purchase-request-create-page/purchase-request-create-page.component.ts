@@ -16,19 +16,19 @@ import { PurchaseRequestService } from '../../services/purchase-request.service'
 })
 export class PurchaseRequestCreatePageComponent {
   /** Сервис заявок на закупку. */
-  private readonly purchaseRequestService = inject(PurchaseRequestService);
+  private readonly _purchaseRequestService = inject(PurchaseRequestService);
 
   /** Сервис каталога товаров. */
-  private readonly productService = inject(ProductService);
+  private readonly _productService = inject(ProductService);
 
   /** Роутер приложения. */
-  private readonly router = inject(Router);
+  private readonly _router = inject(Router);
 
   /** Список товаров каталога как сигнал компонента. */
-  protected readonly products = toSignal(this.productService.products$, { initialValue: [] });
+  protected readonly products = toSignal(this._productService.products$, { initialValue: [] });
 
   /** Ошибка загрузки каталога как сигнал компонента. */
-  protected readonly catalogError = toSignal(this.productService.error$, { initialValue: null });
+  protected readonly catalogError = toSignal(this._productService.error$, { initialValue: null });
 
   /** Признак выполнения запроса. */
   protected readonly saving = signal(false);
@@ -40,7 +40,7 @@ export class PurchaseRequestCreatePageComponent {
   protected readonly priceConflict = signal(false);
 
   constructor() {
-    this.productService.loadProducts();
+    this._productService.loadProducts();
   }
 
   /**
@@ -52,8 +52,8 @@ export class PurchaseRequestCreatePageComponent {
     this.error.set(null);
     this.priceConflict.set(false);
 
-    this.purchaseRequestService.createRequest(input).subscribe({
-      next: () =>  this.router.navigate(['/purchase-request']),
+    this._purchaseRequestService.createRequest(input).subscribe({
+      next: () =>  this._router.navigate(['/purchase-request']),
       error: (err: ApiError) => {
         this.error.set(err.message);
         this.priceConflict.set(err.status === 400 && err.message.includes('Цена товара изменилась'));
@@ -66,11 +66,11 @@ export class PurchaseRequestCreatePageComponent {
   protected onReloadPrices(): void {
     this.error.set(null);
     this.priceConflict.set(false);
-    this.productService.loadProducts();
+    this._productService.loadProducts();
   }
 
   /** Обработчик отмены создания. */
   protected onCancel(): void {
-     this.router.navigate(['/purchase-request']);
+     this._router.navigate(['/purchase-request']);
   }
 }
