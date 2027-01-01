@@ -2,7 +2,9 @@
   <header class="model-quality-panel__head">
     <div>
       <h2 class="model-quality-panel__title">Качество модели</h2>
-      <p class="model-quality-panel__lead">Обучение на истории без последних точек, прогноз хвоста и сравнение с фактом.</p>
+      <p class="model-quality-panel__lead">
+        Обучение на истории без последних точек, прогноз хвоста и сравнение с фактом.
+      </p>
     </div>
     <button class="btn btn--teal" type="button" [disabled]="loading()" (click)="onRun()">
       {{ loading() ? 'Оцениваем…' : 'Оценить качество' }}
@@ -14,30 +16,32 @@
   @if (backtest(); as backtest) {
     <div class="model-quality-panel__metrics">
       <div class="model-quality-panel__metric">
-        <span class="model-quality-panel__metric-label">MAE</span>
-        <strong class="model-quality-panel__metric-value">{{ backtest.aggregateMae | number: '1.0-3' }}</strong>
+        <span class="model-quality-panel__metric-label">Пропущено рядов</span>
+        <strong class="model-quality-panel__metric-value">{{ backtest.skippedSeries | number: '1.0-3' }}</strong>
       </div>
       <div class="model-quality-panel__metric">
-        <span class="model-quality-panel__metric-label">RMSE</span>
-        <strong class="model-quality-panel__metric-value">{{ backtest.aggregateRmse | number: '1.0-3' }}</strong>
+        <span class="model-quality-panel__metric-label">Хвост</span>
+        <strong class="model-quality-panel__metric-value">{{ backtest.tailLength | number: '1.0-3' }}</strong>
       </div>
-      <div class="model-quality-panel__metric">
-        <span class="model-quality-panel__metric-label">MAPE</span>
-        <strong class="model-quality-panel__metric-value">{{ backtest.aggregateMapePercent | number: '1.0-2' }} %</strong>
-      </div>
+
       <div class="model-quality-panel__metric">
         <span class="model-quality-panel__metric-label">Рядов оценено</span>
         <strong class="model-quality-panel__metric-value">{{ backtest.evaluatedSeries }}</strong>
       </div>
     </div>
     <p class="model-quality-panel__config">
-      Окно SSA: {{ backtest.windowSize }} · буфер ряда: {{ backtest.seriesLength }} · holdout: {{ backtest.holdout }} ·
-      пропущено рядов: {{ backtest.skippedSeries }}
+      <!-- Окно SSA: {{ backtest.windowSize }} · буфер ряда: {{ backtest.seriesLength }} · holdout: {{ backtest.holdout }} ·
+      пропущено рядов: {{ backtest.skippedSeries }} -->
     </p>
     <div class="model-quality-panel__wrap">
       <table class="table">
         <thead class="table__head">
-          <tr><th>Отдел</th><th>Товар</th><th>Обучающих точек</th><th>MAE</th><th>RMSE</th><th>MAPE, %</th></tr>
+          <tr>
+            <th>Отдел</th>
+            <th>Товар</th>
+            <th>Обучающих точек (без хвоста)</th>
+            <th>Результат</th>
+          </tr>
         </thead>
         <tbody>
           @for (series of backtest.series; track series.departmentCode + series.productCode) {
@@ -45,9 +49,40 @@
               <td>{{ series.departmentCode }}</td>
               <td class="model-quality-panel__code">{{ series.productCode }}</td>
               <td>{{ series.trainObservations }}</td>
-              <td>{{ series.mae | number: '1.0-3' }}</td>
+
+              <td>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Период</th>
+                      <th>Прогноз</th>
+                      <th>Факт</th>
+                      <th>Абсол.ошибка</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (point of series.points; track $index) {
+                      <tr>
+                        <td>{{ point.year }}.{{ point.month }}</td>
+                        <td>{{ point.predicted }}</td>
+                        <td>{{ point.actual }}</td>
+                        <td>{{ point.absoluteError }}</td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </td>
+
+              <!-- @for (point of series.points; track $index) {
+                <td>{{ point.year }}</td>
+                <td>{{ point.month }}</td>
+                <td>{{ point.actual }}</td>
+                <td>{{ point.predicted }}</td>
+                <td>{{ point.absoluteError }}</td>
+              } -->
+              <!-- <td>{{ series.mae | number: '1.0-3' }}</td>
               <td>{{ series.rmse | number: '1.0-3' }}</td>
-              <td>{{ series.mapePercent | number: '1.0-2' }}</td>
+              <td>{{ series.mapePercent | number: '1.0-2' }}</td> -->
             </tr>
           }
         </tbody>

@@ -1,12 +1,12 @@
 import { BacktestPointOutput } from './backtest-point-output';
 
-/** Метрики бэктеста одного ряда. */
+/**
+ * Результат проверки прогноза одного ряда.
+ */
 export interface BacktestSeriesOutput {
   departmentCode: string;
   productCode: string;
   trainObservations: number;
-  mae: number;
-  rmse: number;
-  mapePercent: number;
+  meanAbsoluteError: number;
   points: BacktestPointOutput[];
 }
